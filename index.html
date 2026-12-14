@@ -3839,7 +3839,7 @@ function npcAfterFall(e) {
 }
 function npcQuizIntro(e) {
   const ri = e.region, reg = REGIONS[ri], qs = reg.quiz, last = ri === LAST, need = needed(qs);
-  say((last ? 'Eine letzte Prüfung noch. ' : 'Bevor ich den Schlagbaum öffne, ') + 'stelle ich dir ' + qs.length + ' Fragen. Bei ' + need +
+  say((last ? 'Jetzt kommt die letzte Prüfung: Ich stelle dir ' : 'Bevor ich den Schlagbaum öffne, stelle ich dir ') + qs.length + ' Fragen. Bei ' + need +
       ' richtigen Antworten ' + (last ? 'hast du das Lernland gemeistert' : 'bekommst du den ' + reg.stamp + ' und ich öffne die Schranke') + '. Bereit?',
       [{ label: 'Los geht’s!', fn: () => npcQuiz(e) }, { label: 'Gleich, ich schaue mich noch etwas um.', fn: talkClose }]);
 }
@@ -4944,7 +4944,7 @@ const KARIN_HOME = { dx: 700, y: 470 }, KARIN_MARCUS = { dx: 172, y: 866 };
 const CAMEOS = [
   { ri: 0, at: [470, 1000], hero: KOSTUEME.niko,
     hello: 'Oh, hallo! Ich bin Niko. Ich hab hier gleich meinen Auftritt. Kennen wir uns irgendwoher?',
-    opts: [{ label: 'Marcus? Bist du das?', lead: 'Ha! Erkannt? I bin’s, Marcus! Den Niko habe ich in „Honig im Kopf“ gespielt.' },
+    opts: [{ label: 'Marcus? Bist du das?', lead: 'Ha! Erkannt? Ich bin’s, Marcus! Den Niko habe ich in „Honig im Kopf“ gespielt.' },
            { label: 'Nein, ich glaube nicht.', pre: 'Wirklich nicht? Schau mal ganz genau hin …', lead: 'Na? Klingelt’s? Ich bin’s, Marcus! Den Niko habe ich in „Honig im Kopf“ gespielt.' }],
     lines: ['In dem Stück geht es ums Vergessen. Und genau eins darfst du hier in Meldeheim nie vergessen: die Arbeitsuchendmeldung.',
             'Wer das Ende seiner Arbeit kennt, meldet sich spätestens drei Monate vorher. Liegen weniger als drei Monate dazwischen, innerhalb von drei Tagen nach Kenntnis (§ 38 Abs. 1 SGB III).',
