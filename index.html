@@ -50,10 +50,10 @@
   button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 
   /* ============================ Bühne und Kamera ============================ */
-  .stage{position:fixed;inset:0;overflow:hidden;touch-action:none;
+  .stage{position:fixed;top:0;right:0;bottom:0;left:0;overflow:hidden;touch-action:none;
     background-color:var(--bg-grass-1);transition:background-color 1.2s ease;
     -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-  .stage::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:900;
+  .stage::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:900;
     background:radial-gradient(ellipse at 50% 42%,transparent 46%,rgba(0,0,0,.16) 100%)}
   body.eco-mode .stage::after{display:none}
   .world{position:absolute;top:0;left:0;transform-origin:0 0}
@@ -62,7 +62,7 @@
   .region-tint{position:absolute;top:0;pointer-events:none;
     background-image:radial-gradient(rgba(0,0,0,.055) 15%,transparent 15%),radial-gradient(rgba(255,255,255,.10) 15%,transparent 15%);
     background-size:60px 60px;background-position:0 0,30px 30px}
-  .region-tint i{position:absolute;inset:0}
+  .region-tint i{position:absolute;top:0;right:0;bottom:0;left:0}
   .region-name{position:absolute;font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:5px;
     color:rgba(255,255,255,.5);font-size:46px;pointer-events:none;white-space:nowrap;
     text-shadow:0 3px 0 rgba(0,0,0,.06)}
@@ -149,7 +149,7 @@
     border-top:6px solid #6d4c41;border-bottom:6px solid #6d4c41;box-shadow:0 10px 18px rgba(0,0,0,.35)}
   .passage.p-canal::after{display:none}
   .passage.p-rock{background:#cdb48a;box-shadow:inset 0 14px 0 #3a2a1a,inset 0 -14px 0 #3a2a1a}
-  .passage.p-rock::before{content:'';position:absolute;inset:0;border-left:10px solid #6d4c41;border-right:10px solid #6d4c41}
+  .passage.p-rock::before{content:'';position:absolute;top:0;right:0;bottom:0;left:0;border-left:10px solid #6d4c41;border-right:10px solid #6d4c41}
   .booth{position:absolute;pointer-events:none}
   .booth svg{display:block;width:100%;height:100%}
 
@@ -168,7 +168,7 @@
   .spot.topic.visited .smark{opacity:1;transform:rotate(-16deg) scale(1)}
 
   /* Atmosphäre: Leinwand für Wolkenschatten und Partikel */
-  .fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:845}
+  .fx{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;pointer-events:none;z-index:845}
   .deco.flag svg{transform-origin:34% 95%;animation:flagSway 1.7s ease-in-out infinite}
   @keyframes flagSway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(2.2deg) skewX(-2deg)}}
 
@@ -194,7 +194,7 @@
     background-size:100% 64px,88px 128px,88px 128px,31px 29px;background-position:0 0,0 0,44px 64px,10px 10px}
 
   /* Tagesverlauf über die Reise */
-  .daylight{position:absolute;inset:0;pointer-events:none;z-index:850;transition:background .4s linear}
+  .daylight{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:850;transition:background .4s linear}
   body.eco-mode .daylight{transition:none}
 
   /* ============================ Hauptweg ============================ */
@@ -468,10 +468,10 @@
   @media (max-width:430px){ .actionbar{right:116px} }
 
   /* ============================ Modal ============================ */
-  .modal-overlay{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:16px;
+  .modal-overlay{position:fixed;top:0;right:0;bottom:0;left:0;z-index:3000;display:grid;place-items:center;padding:16px;
     background:rgba(15,23,42,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
     opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease}
-  .modal-overlay.active{opacity:1;visibility:visible}
+  .modal-overlay.active{opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s}
   body.eco-mode .modal-overlay{backdrop-filter:none;background:rgba(0,0,0,.85)}
   .modal-content{background:var(--modal-bg);color:var(--modal-text);width:100%;max-width:650px;max-height:86vh;
     border-radius:22px;padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;
@@ -721,7 +721,7 @@
   .credits dd{margin:2px 0 0;font-weight:900}
 
   /* ============================ Intro (O10) ============================ */
-  .intro{position:fixed;inset:0;z-index:4000;overflow:hidden;background:#141a38;font-family:var(--font-ui);transition:opacity .75s ease;cursor:pointer}
+  .intro{position:fixed;top:0;right:0;bottom:0;left:0;z-index:4000;overflow:hidden;background:#141a38;font-family:var(--font-ui);transition:opacity .75s ease;cursor:pointer}
   .intro.menu{cursor:default}
   .intro.leaving{opacity:0;pointer-events:none}
   .intro-pan{position:absolute;left:0;top:0;width:100%;height:260vh;will-change:transform;
@@ -729,7 +729,7 @@
   .intro-stars{position:absolute;left:0;top:0;width:100%;height:80vh;image-rendering:pixelated}
   .intro-sun{position:absolute;left:70%;top:128vh;width:150px;height:150px;margin-left:-75px;border-radius:50%;
     background:radial-gradient(circle,#fffbe2 0 34%,#ffe08a 36% 52%,rgba(255,214,120,.35) 60%,rgba(255,214,120,0) 72%)}
-  .intro-clouds,.intro-birds{position:absolute;inset:0;pointer-events:none}
+  .intro-clouds,.intro-birds{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none}
   .intro-clouds canvas,.intro-birds canvas{position:absolute;left:0;top:0;image-rendering:pixelated;will-change:transform}
   .intro-hills{position:absolute;left:0;right:0;bottom:0;height:46vh;min-height:300px}
   .intro-hills svg.hill{position:absolute;left:0;bottom:0;width:100%;height:100%}
@@ -737,14 +737,14 @@
   .hill.mid path{fill:#82bb93}
   .hill.near path{fill:#95c8a3}
   .hill.near .rim{fill:none;stroke:#86ba95;stroke-width:6}
-  .intro-trees{position:absolute;inset:0}
+  .intro-trees{position:absolute;top:0;right:0;bottom:0;left:0}
   .intro-trees svg{position:absolute;overflow:visible}
   .intro-path{position:absolute;left:0;right:0;bottom:9%;height:42px;
     background:radial-gradient(circle at 50% 50%,#f3dcb3 0 5px,transparent 6px) 0 50%/34px 100% repeat-x,
       linear-gradient(#c9a26e,#e4c396 22%,#e4c396 78%,#c09a6a)}
   .intro-walkers{position:absolute;left:0;right:0;bottom:calc(9% + 14px);height:90px}
   .intro-walkers canvas{position:absolute;bottom:0;left:0;width:60px;height:84px;image-rendering:pixelated;will-change:transform}
-  .intro-ui{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  .intro-ui{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;
     padding:max(8vh,calc(env(safe-area-inset-top,0px) + 28px)) 16px 0;text-align:center;pointer-events:none}
   .intro-logo{display:flex;flex-direction:column;align-items:center;animation:introFloat 5s ease-in-out infinite}
   .title-wrap{position:relative;display:inline-block}
@@ -752,7 +752,7 @@
     letter-spacing:.1em;text-transform:uppercase;color:#c0392b;background:rgba(255,250,240,.9);border:.17em double #c0392b;
     border-radius:.32em;padding:.14em .6em .1em;white-space:nowrap;opacity:0;transform:rotate(-9deg);
     box-shadow:0 .1em .3em rgba(80,20,10,.25)}
-  .intro-stamp::after{content:'';position:absolute;inset:-.45em;border-radius:.7em;border:3px solid rgba(192,57,43,.55);opacity:0}
+  .intro-stamp::after{content:'';position:absolute;top:-.45em;right:-.45em;bottom:-.45em;left:-.45em;border-radius:.7em;border:3px solid rgba(192,57,43,.55);opacity:0}
   .intro-title{margin:0;font-family:var(--font-display);font-weight:800;color:#fff6d8;line-height:1;letter-spacing:-.005em;font-size:clamp(3.4rem,13vw,8rem);
     text-shadow:.04em 0 #2f5d2a,-.04em 0 #2f5d2a,0 .04em #2f5d2a,0 -.04em #2f5d2a,
       .03em .03em #2f5d2a,-.03em .03em #2f5d2a,.03em -.03em #2f5d2a,-.03em -.03em #2f5d2a,
@@ -771,7 +771,7 @@
   .sheet-head{display:flex;justify-content:space-between;gap:8px;width:100%;font-size:.66rem;font-weight:900;letter-spacing:.06em;
     text-transform:uppercase;color:#8a7350;border-bottom:2px solid #ead8b2;padding-bottom:6px;text-align:left}
   .sheet-label{align-self:flex-start;font-size:.68rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#a07a3a;margin-bottom:-5px}
-  .folder-cover{position:absolute;inset:0;z-index:3;border-radius:6px 14px 14px 14px;background:linear-gradient(160deg,#f2d698,#e2b86a);
+  .folder-cover{position:absolute;top:0;right:0;bottom:0;left:0;z-index:3;border-radius:6px 14px 14px 14px;background:linear-gradient(160deg,#f2d698,#e2b86a);
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#7a5418;pointer-events:none;
     transform-origin:50% 0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:inset 0 0 0 2px rgba(122,84,24,.22)}
   .folder-cover b{font-family:var(--font-display);font-size:2.2rem;font-weight:700;letter-spacing:.3em;padding-left:.3em}
@@ -1256,6 +1256,163 @@
     .ez p,.ez-list li{font-size:.9rem}
     .ez-foot br{display:none}
   }
+  /* ======================================================================
+     O16 · Der letzte Vorhang: Bühne, Abspann, Schlussbild, Urkunde
+     ====================================================================== */
+  .finale{position:fixed;top:0;right:0;bottom:0;left:0;z-index:3500;overflow:hidden;font-family:var(--font-ui);color:#fff6d8;
+    -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:opacity .7s ease}
+  .finale:focus{outline:none}
+  body.vorstellung .topbar,body.vorstellung .minimap,body.vorstellung .actionbar,body.vorstellung .hint,body.vorstellung .stick{opacity:0;transition:opacity .5s ease}
+  .finale.leaving{opacity:0;pointer-events:none}
+  .fin-cv{position:absolute;left:50%;top:0;transform:translateX(-50%);image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;image-rendering:pixelated}
+  .finale[data-akt="frage"] .fin-cv,.finale[data-akt="frage"] .fin-ctrl{display:none}
+
+  /* --- Frage auf dem Gipfel: es wird Abend --- */
+  .fin-dusk{position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(180deg,rgba(18,20,62,.86) 0%,rgba(74,48,104,.66) 48%,rgba(196,104,92,.42) 100%);
+    opacity:0;transition:opacity 1.6s ease}
+  .finale.abend .fin-dusk{opacity:1}
+  .finale:not([data-akt="frage"]) .fin-dusk,.finale:not([data-akt="frage"]) .fin-ask{display:none}
+  .fin-ask{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;overflow-y:auto;
+    padding:calc(env(safe-area-inset-top,0px) + 18px) 18px calc(env(safe-area-inset-bottom,0px) + 18px);opacity:0;transition:opacity .6s ease .7s}
+  .finale.abend .fin-ask{opacity:1}
+  .fin-ticket{position:relative;width:min(430px,100%);padding:26px 24px 22px;text-align:center;color:#3a2412;background:#fffaf0;border-radius:10px;
+    box-shadow:0 0 0 5px #fffaf0,0 0 0 7px #a87b26,0 24px 50px rgba(8,6,28,.5)}
+  .fin-ticket::before,.fin-ticket::after{content:'';position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:#4a3560}
+  .fin-ticket::before{left:-20px}
+  .fin-ticket::after{right:-20px}
+  .fin-eyebrow{margin:0;font-size:.74rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#8a5a14}
+  .fin-ticket h2{margin:6px 0 8px;font-family:var(--font-display);font-weight:800;font-size:clamp(1.8rem,8vw,2.5rem);line-height:1.05;color:#a3202c;text-wrap:balance}
+  .fin-ticket p{margin:0 0 6px;line-height:1.5;font-size:1.02rem;text-wrap:balance}
+  .fin-ticket .fin-dauer{font-size:.86rem;font-weight:700;color:#6b5a44}
+  .fin-go{display:block;width:100%;margin:18px 0 8px;min-height:54px;padding:13px 20px;border:0;border-radius:12px;font-family:inherit;font-size:1.2rem;font-weight:900;
+    letter-spacing:.02em;color:#fff6d8;background:linear-gradient(#c22a38,#8f1624);box-shadow:inset 0 0 0 2px #f2cf62,0 8px 18px rgba(120,20,30,.35);cursor:pointer}
+  .fin-go:hover{background:linear-gradient(#d23646,#a01a2a)}
+  .fin-later{min-height:44px;padding:8px 18px;border:0;background:none;font-family:inherit;font-size:.98rem;font-weight:800;color:#6b4a24;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .fin-go:focus-visible,.fin-later:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+  /* --- Bedienung während der Vorstellung --- */
+  .fin-top{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:6;display:flex;gap:8px}
+  .fin-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;padding:8px 12px;border-radius:22px;
+    border:2px solid rgba(255,246,216,.6);background:rgba(24,16,40,.72);color:#fff6d8;font-family:inherit;font-size:.9rem;font-weight:800;cursor:pointer}
+  .fin-btn:hover{background:rgba(54,38,80,.9)}
+  .fin-btn:focus-visible{outline:3px solid #ffd54f;outline-offset:3px}
+  .fin-btn .ic{width:18px;height:18px}
+  #fin-music .off,#fin-pause .play{display:none}
+  .music-off #fin-music .on,.finale.pausiert #fin-pause .pau{display:none}
+  .music-off #fin-music .off,.finale.pausiert #fin-pause .play{display:inline}
+  .fin-skip{position:absolute;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:6}
+  .finale[data-akt="bild"] .fin-skip,.finale[data-akt="bild"] #fin-pause{display:none}
+  .fin-fade{position:absolute;top:0;right:0;bottom:0;left:0;z-index:5;background:#0b0818;opacity:0;pointer-events:none;transition:opacity .42s ease}
+  .finale.blende .fin-fade{opacity:1}
+
+  /* --- Programmzettel über der Bühne --- */
+  .fin-cap{position:absolute;left:0;right:0;z-index:3;padding:0 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;
+    text-shadow:0 2px 0 rgba(20,6,14,.75),0 0 14px rgba(20,6,14,.6)}
+  .fin-cap small{font-size:.76rem;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:#f2cf62}
+  .fin-cap b{font-family:var(--font-display);font-weight:800;font-size:clamp(1.6rem,7.4vw,2.6rem);line-height:1.08;color:#fff6d8;text-wrap:balance}
+  .fin-cap span{margin-top:3px;font-weight:700;font-size:clamp(.95rem,2.6vw,1.2rem);color:#f6dfc0;text-wrap:balance}
+  .fin-cap.neu>*{animation:finUp .5s ease both}
+  .fin-cap.neu>b{animation-delay:.08s}
+  .fin-cap.neu>span{animation-delay:.16s}
+  @keyframes finUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* --- Grußkarte im Abspann --- */
+  .fin-card{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 70px);z-index:3;width:min(520px,calc(100vw - 32px));transform:translateX(-50%);
+    padding:14px 20px 16px;border-radius:6px;color:#2c2519;background:#fffaf0;box-shadow:0 0 0 1px #dccfb2,0 14px 30px rgba(8,6,28,.42);opacity:0;visibility:hidden;
+    transition:opacity .35s ease,transform .45s cubic-bezier(.3,1.4,.5,1),visibility 0s linear .35s}
+  .fin-card.da{opacity:1;visibility:visible;transform:translateX(-50%) rotate(-.6deg);transition-delay:0s}
+  .fin-card:not(.da){transform:translateX(-50%) translateY(14px)}
+  .fin-card header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid #c9a35a;padding-bottom:5px;margin-bottom:8px;
+    font-size:.76rem;font-weight:800;color:#6b5a38}
+  .fin-card header b{font-family:var(--font-display);font-size:1.16rem;font-weight:700;color:#22417a}
+  .fin-card p{margin:0;font-family:'Caveat','Segoe Print','Bradley Hand',cursive;font-size:clamp(1.5rem,5.6vw,1.95rem);line-height:1.14;color:#1e3f8f;text-wrap:pretty}
+  .fin-ph{display:inline-block;margin-top:9px;padding:2px 9px;border:1.5px dashed #a3202c;border-radius:6px;font-size:.7rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#a3202c}
+
+  /* --- Songtext --- */
+  .fin-lied{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 70px);z-index:3;margin:0 auto;padding:0 18px;text-align:center;pointer-events:none}
+  .fin-lied span{display:inline-block;max-width:34em;padding:6px 14px;border-radius:14px;background:rgba(16,12,36,.72);font-size:clamp(1rem,3.8vw,1.22rem);font-weight:700;font-style:italic;line-height:1.35;color:#fff6d8;text-wrap:balance}
+  .fin-lied span:empty{display:none}
+  .fin-lied.neu span{animation:finUp .4s ease both}
+
+  /* --- Namen am Sternenhimmel --- */
+  .fin-roll{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 64px);z-index:2;overflow:hidden;text-align:center;
+    -webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+  .fin-roll dl{margin:0;padding:0 20px;will-change:transform}
+  .fin-roll dt{margin-top:26px;font-size:.78rem;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:#f2cf62}
+  .fin-roll dd{margin:4px 0 0;font-size:1.12rem;font-weight:700;line-height:1.35;color:#fff6d8;text-wrap:balance;text-shadow:0 2px 6px rgba(8,8,30,.8)}
+  .fin-roll dd small{font-size:.9rem;font-weight:700;color:#d8d2ee}
+  .fin-roll .danke{margin-top:44px;font-family:var(--font-display);font-size:clamp(2rem,9vw,3.2rem);font-weight:800;color:#fff6d8}
+  body.reduced-motion .fin-roll{overflow-y:auto;-webkit-mask-image:none;mask-image:none;pointer-events:auto}
+
+  /* --- Schlussbild: Foto und Widmung --- */
+  .fin-bild{position:absolute;top:0;right:0;bottom:0;left:0;z-index:4;overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;place-items:center;
+    padding:calc(env(safe-area-inset-top,0px) + 66px) 18px calc(env(safe-area-inset-bottom,0px) + 22px)}
+  .fin-bild .innen{width:min(560px,100%);display:flex;flex-direction:column;align-items:center}
+  .fin-bild .pf-akte{width:min(420px,100%);color:#2c2519;box-shadow:0 18px 44px rgba(4,4,22,.6);margin-bottom:26px}
+  .fin-bild .widm-block{margin:0;opacity:0;transform:translateY(12px);transition:opacity 1.6s ease,transform 1.6s ease;text-shadow:0 2px 8px rgba(6,6,28,.85);max-width:540px;border-radius:30px;background:rgba(14,19,58,.62);box-shadow:0 0 26px 22px rgba(14,19,58,.62)}
+  .fin-bild .widm-zitat blockquote p{color:#fff6d8;font-size:clamp(1.02rem,4.4vw,1.34rem)}
+  .fin-bild .widm-zitat figcaption{color:#cfc8ea}
+  .fin-bild .widm-block .widm-text{margin-top:16px;color:#f4efff}
+  .fin-bild .widm-block .widm-fuer{color:#f2cf62}
+  .fin-bild .widm-herz{color:#ff7a72}
+  .fin-bild .fin-go{width:auto;min-width:230px;margin:22px 0 0;opacity:0;visibility:hidden;transition:opacity .8s ease}
+  .fin-bild.w1 .widm-block{opacity:1;transform:none}
+  .fin-bild.w2 .fin-go{opacity:1;visibility:visible}
+  .fin-bild .fin-go:focus-visible{outline-color:#ffd54f}
+
+  @media (max-height:520px){
+    .fin-cap{flex-direction:row;align-items:baseline;gap:12px;padding:0 130px}
+    .fin-cap small{display:none}
+    .fin-cap b{font-size:1.5rem;white-space:nowrap}
+    .fin-cap span{font-size:.95rem;white-space:nowrap}
+    .fin-card{top:calc(env(safe-area-inset-top,0px) + 12px);left:max(16px,env(safe-area-inset-left,0px));width:min(430px,calc(100vw - 210px));transform:none}
+    .fin-card.da{transform:rotate(-.5deg)}
+    .fin-card:not(.da){transform:translateY(12px)}
+    .fin-card p{font-size:1.45rem}
+    .fin-lied{bottom:calc(env(safe-area-inset-bottom,0px) + 14px);padding-right:170px}
+    .fin-roll{top:8px}
+  }
+  @media (min-width:760px) and (max-height:820px){          /* quer: Foto links, Widmung rechts */
+    .fin-bild .innen{width:min(980px,100%);display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);column-gap:48px;align-items:center;justify-items:center}
+    .fin-bild .pf-akte{margin:0;grid-row:1 / span 2}
+    .fin-bild .widm-block{align-self:end}
+    .fin-bild .fin-go{align-self:start}
+  }
+  @media (max-height:520px){ .fin-bild{padding-top:20px} .fin-bild .widm-block .widm-text{margin-top:10px;font-size:.95rem;line-height:1.45} .fin-bild .fin-go{margin-top:16px;min-height:46px;padding:8px 18px;font-size:1.05rem} }
+  body.reduced-motion .finale,body.reduced-motion .fin-dusk,body.reduced-motion .fin-ask,body.reduced-motion .fin-fade,
+  body.reduced-motion .fin-card,body.reduced-motion .fin-bild .widm-block,body.reduced-motion .fin-bild .fin-go{transition:none}
+  body.reduced-motion .fin-cap.neu>*,body.reduced-motion .fin-lied.neu span{animation:none}
+
+  /* --- Urkunde mit Datum, auch zum Ausdrucken --- */
+  .urk-blatt{position:relative;padding:26px 20px 24px;text-align:center;color:#2c2519;background:#fffdf5;border:3px double #a87b26;border-radius:6px;
+    box-shadow:inset 0 0 0 6px #fffdf5,inset 0 0 0 7px #dcc48e;hyphens:manual;-webkit-hyphens:manual}
+  .urk-blatt h3{margin:0;font-family:var(--font-display);font-weight:800;font-size:clamp(2rem,8vw,2.7rem);line-height:1.1;color:#22417a}
+  .urk-blatt p{margin:8px 0 0;text-wrap:balance}
+  .urk-blatt .u-ort{font-size:.8rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:#7a5a1e}
+  .urk-blatt .u-name{margin:16px auto 10px;padding:0 10px 6px;max-width:380px;border-bottom:2px solid #c9a35a;font-family:var(--font-display);font-weight:700;font-size:clamp(1.7rem,7vw,2.2rem);line-height:1.15;overflow-wrap:anywhere}
+  .urk-blatt .u-fuss{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:24px;text-align:center}
+  .urk-blatt .u-feld{flex:1 1 0;min-width:0;font-size:.76rem;line-height:1.3;overflow-wrap:normal;font-weight:700;color:#5a4c34}
+  .urk-blatt .u-feld b{display:block;min-height:2.1rem;margin-bottom:4px;border-bottom:1.5px solid #8a7552;font-size:1.02rem;font-weight:800;color:#2c2519;display:flex;align-items:flex-end;justify-content:center}
+  .urk-blatt .u-feld b.hand{font-family:'Caveat','Segoe Print','Bradley Hand',cursive;font-size:1.95rem;line-height:1;color:#1e3f8f}
+  .urk-blatt .u-siegel{flex:0 0 auto;width:72px;height:72px;border:3px double #b22828;border-radius:50%;display:grid;place-content:center;font-size:.72rem;font-weight:900;letter-spacing:.06em;line-height:1.2;color:#b22828;transform:rotate(-9deg)}
+  .urk-form{display:block;margin:0 0 16px;font-weight:800}
+  .urk-form input{display:block;width:100%;min-height:46px;margin-top:5px;padding:9px 12px;border:2px solid var(--line-strong);border-radius:10px;background:#fff;color:var(--text);font:700 1.05rem var(--font-ui)}
+  .urk-form input:focus-visible{outline:3px solid var(--btn-primary);outline-offset:2px}
+  .urk-form small{display:block;margin-top:4px;font-size:.84rem;font-weight:600;color:var(--muted)}
+  .urk-blatt em.swb{color:#9a5a10}
+  .test-marke{position:fixed;left:calc(env(safe-area-inset-left,0px) + 10px);top:calc(env(safe-area-inset-top,0px) + 62px);z-index:5000;padding:4px 10px;border-radius:8px;background:#a3202c;color:#fff;font:800 .78rem var(--font-ui);pointer-events:none}
+  #urk-druck{display:none}
+  @media print{
+    @page{size:A4 portrait;margin:14mm}
+    html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+    body.druck>*:not(#urk-druck){display:none!important}
+    body.druck #urk-druck{display:block}
+    body.druck .urk-blatt{min-height:252mm;padding:26mm 16mm 18mm;display:flex;flex-direction:column;justify-content:center;font-size:14pt;line-height:1.6;box-shadow:none;border-width:6px;
+      -webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body.druck .urk-blatt h3{font-size:40pt}
+    body.druck .urk-blatt .u-name{width:100%;font-size:30pt;max-width:140mm}
+    body.druck .urk-blatt .u-fuss{margin-top:26mm}
+  }
 </style>
 </head>
 <body>
@@ -1569,6 +1726,36 @@
   <button type="button" class="intro-music" id="intro-music" aria-pressed="true"><svg class="ic" aria-hidden="true" focusable="false"><use class="on" href="#i-music"/><use class="off" href="#i-music-off"/></svg><span id="intro-music-tx">Musik an</span></button>
 </div>
 
+<div class="finale" id="finale" role="dialog" aria-modal="true" aria-labelledby="fin-titel" data-akt="frage" tabindex="-1" hidden>
+  <div class="fin-dusk" aria-hidden="true"></div>
+  <div class="fin-ask" id="fin-ask">
+    <div class="fin-ticket">
+      <p class="fin-eyebrow">Einladung auf den Prüfungsgipfel</p>
+      <h2 id="fin-titel">Der letzte Vorhang</h2>
+      <p>Es wird Abend, und alle sind gekommen. Marcus muss noch einmal auf die Bühne.</p>
+      <p class="fin-dauer">Dauert gut zwei Minuten, mit Musik</p>
+      <button type="button" class="fin-go" id="fin-go">Vorhang auf!</button>
+      <button type="button" class="fin-later" id="fin-later">Erst die Urkunde</button>
+    </div>
+  </div>
+  <canvas class="fin-cv" id="fin-cv" aria-hidden="true"></canvas>
+  <div class="fin-cap" id="fin-cap" aria-hidden="true"></div>
+  <div class="fin-roll" id="fin-roll" hidden></div>
+  <div class="fin-card" id="fin-card" aria-hidden="true"></div>
+  <p class="fin-lied" id="fin-lied" aria-hidden="true"><span></span></p>
+  <div class="fin-bild" id="fin-bild" hidden></div>
+  <div class="fin-fade" aria-hidden="true"></div>
+  <div class="fin-ctrl">
+    <div class="fin-top">
+      <button type="button" class="fin-btn" id="fin-music" aria-pressed="true" aria-label="Musik"><svg class="ic" aria-hidden="true" focusable="false"><use class="on" href="#i-music"/><use class="off" href="#i-music-off"/></svg></button>
+      <button type="button" class="fin-btn" id="fin-pause" aria-pressed="false" aria-label="Vorstellung anhalten"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="pau" d="M8 5v14M16 5v14"/><path class="play" d="M8 5l11 7-11 7z"/></svg></button>
+    </div>
+    <button type="button" class="fin-btn fin-skip" id="fin-skip">Überspringen ›</button>
+  </div>
+  <p class="sr-only" id="fin-live" aria-live="polite"></p>
+</div>
+<div id="urk-druck" aria-hidden="true"></div>
+
 <script>
 /* =====================================================================
    LERNLAND ARBEITSLOSENGELD · Prototyp 0.2
@@ -1576,6 +1763,17 @@
    Inhalte sind grob umrissen und als Entwurf gekennzeichnet.
    ===================================================================== */
 const AUTHOR = 'Bjørn';
+
+/* =====================================================================
+   TESTMODUS: true = alle Gebiete offen, Prüfungen und Finale sofort erreichbar.
+   Vor dem Weitergeben wieder auf false stellen. Auf den unten genannten
+   Adressen bleibt er zur Sicherheit immer aus, auch wenn hier true steht.
+   Der Testmodus speichert getrennt, dein echter Spielstand bleibt erhalten.
+   ===================================================================== */
+const TESTMODUS = true;
+const TEST_GESPERRT = ['github.io', 'codeberg.page', 'sgb2-azubi.de'];
+const TEST = TESTMODUS && !TEST_GESPERRT.some(d => location.hostname === d || location.hostname.endsWith('.' + d));
+
 const MARCUS_FOTO = 'data:image/jpeg;base64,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';
 const WIDMUNG = {
   zitat:  'Flieg dorthin, wo du die Sterne findest.<br>Viel zu schnell wie diese Zeit verschwindet.',
@@ -1593,6 +1791,55 @@ function widmungHtml(extraClass) {
     '<p class="widm-fuer">' + WIDMUNG.fuer + ' <span class="widm-herz" aria-hidden="true">♥</span></p>' +
   '</div>';
 }
+
+/* =====================================================================
+   DER LETZTE VORHANG: ALLE TEXTE ZUM ANPASSEN
+   Grüße: einfach zwischen die Anführungszeichen schreiben. Solange ein Text
+   leer ist ('' ), zeigt das Spiel einen Platzhalter. Mit '-' winkt die Person
+   nur, ohne Karte. Ideal sind 60 bis 140 Zeichen.
+   Song: outro.mp3 neben die HTML-Datei legen (wie intro.mp3).
+   ===================================================================== */
+const FINALE = {
+  song:  'outro.mp3',
+  musik: '',                                  // Zeile im Abspann, z. B. 'Der letzte Vorhang (KI-generiert)'
+  gruesse: {
+    Anki:    'Danke für tolle Abende in der BTS und in Mannheim. Tanze und lache dort oben einfach weiter.',
+    Karin:   'Dein offenes Ohr und dein Humor werden mir fehlen. Du bleibst immer in meinem Herzen!',
+    Valeska: 'Mit dir gab es immer etwas zu lachen. Das werde ich vermissen.',
+    Julia:   'Du warst mehr als ein Kollege. Mit dir war kein Arbeitstag nur Arbeit. Boppert lebt in meinem Herzen weiter.',
+    Claudi:  'Danke, Marcus! Deine Geschichten und Anekdoten bleiben für immer in Erinnerung.',
+    Bjørn:   'Mach’s gut, Digi-Buddy! Dieses Spiel ist für dich.',
+    Nadim:   'Hau rein, Marcus! Ich denk an dich.',
+    Azubis:  'Danke für alles, Bone!'
+  },
+  /* Wann läuft der Liedtext als Untertitel mit?
+     'ohne-gruesse' = nur auf der Bühne und am Sternenhimmel, 'immer' oder 'nie' */
+  liedtext: 'nie',
+  /* Songtext: [Sekunde im Song, 'Zeile']. Eine leere Zeile blendet den Text aus. */
+  songtext: [
+    [11.4,  'Sieben Gebiete, der Rucksack voll Akten,'],
+    [17.1,  'wir suchten nach Normen und fanden die Fakten.'],
+    [22.9,  'Du hast uns gezeigt, worauf es ankommt im Land:'],
+    [28.6,  'Hinter jeder Akte reicht ein Mensch uns die Hand.'],
+    [34.3,  'Der Vorhang fällt, das Licht geht aus,'],
+    [40.0,  'was du uns gabst, geht mit nach Haus.'],
+    [45.7,  'Sechs Stempel, ein Weg und ein letzter Applaus:'],
+    [51.4,  'Marcus, so schnell kommst du hier nicht raus!'],
+    [57.1,  'Mal Bergmann, mal Schaf, mal ein Baum im Geäst,'],
+    [62.9,  'du hast uns zum Lachen gebracht bis zuletzt.'],
+    [68.6,  'Und kam eine Frage, so schwer wie ein Stein,'],
+    [74.3,  'dann warst du schon da, und wir war’n nicht allein.'],
+    [80.0,  'Der Vorhang fällt, das Licht geht aus,'],
+    [85.7,  'was du uns gabst, geht mit nach Haus.'],
+    [91.4,  'Sechs Stempel, ein Weg und ein letzter Applaus:'],
+    [97.1,  'Marcus, so schnell kommst du hier nicht raus!'],
+    [102.9, 'Nun leuchten die Sterne, der Gipfel ist still,'],
+    [108.6, 'geh weiter, wohin dein Weg dich auch will.'],
+    [114.3, 'Und blickst du zurück auf das Lernland im Licht,'],
+    [120.0, 'dann winken wir alle: Wir vergessen dich nicht.'],
+    [127.0, '']
+  ]
+};
 
 /* =====================================================================
    PIXEL-FIGUREN (aus dem WiSo Lernland, O9/O12/O13)
@@ -2212,7 +2459,7 @@ const REGION_DEFS = [
       { q: 'Mit einem Kind im steuerrechtlichen Sinn beträgt der Leistungssatz …', o: ['67 Prozent', '60 Prozent', '70 Prozent'], a: 0, n: '§ 149 Nr. 1 SGB III.' },
       { q: 'Ein 52-Jähriger hat 47 Monate Versicherungspflicht in der erweiterten Rahmenfrist. Wie lang ist die Anspruchsdauer?', o: ['15 Monate', '18 Monate', '24 Monate'], a: 0, z: [2], n: '§ 147 Abs. 2 SGB III: Für 18 Monate müsste er das 55. Lebensjahr vollendet haben.' },
       { q: 'Welche Norm regelt die Sperrzeit?', o: ['§ 159 SGB III', '§ 143 SGB III', '§ 155 SGB III'], a: 0, n: '§ 159 SGB III: Ruhen bei Sperrzeit.' },
-      { q: 'Ein Bezieher jobbt 10 Stunden pro Woche für 400 € ohne Abzüge und ohne Werbungskosten. Wie viel wird angerechnet?', o: ['235 €', '400 €', '0 €'], a: 0, z: [1], n: '400 € − 165 € Freibetrag = 235 € (§ 155 Abs. 1 SGB III).' },
+      { q: 'Ein Bezieher jobbt 6 Stunden pro Woche für 400 € ohne Abzüge und ohne Werbungskosten. Wie viel wird angerechnet?', o: ['235 €', '400 €', '0 €'], a: 0, z: [1], n: '400 € − 165 € Freibetrag = 235 € (§ 155 Abs. 1 SGB III).' },
       { q: 'Wie lange ist ein Widerspruch gegen einen Bescheid möglich?', o: ['Einen Monat nach Bekanntgabe', 'Zwei Wochen nach Erhalt', 'Ein Jahr'], a: 0, n: '§ 84 Abs. 1 SGG.' }
     ] }
 
@@ -2242,7 +2489,7 @@ function akteLine(ri) {
   }
   if (ri === 3) {
     if (akte === 'kaya') return 'Akte Kaya: fünf Jahre Versicherungspflicht, aber erst 34 Jahre alt. Wie hoch kommt er damit im Turm?';
-    if (akte === 'brandt') return 'Akte Brandt: Hat die Eigenkündigung eine Sperrzeit ausgelöst, kostet das Etagen. Rechne die Minderung mit.';
+    if (akte === 'brandt') return 'Akte Brandt: Hat die Eigenkündigung eine Sperrzeit ausgelöst, kostet das Tage. Ins Aktenblatt kommt hier trotzdem erst die volle Dauer, die Minderung trägst du im Sumpf ein.';
     if (akte === 'ilic') return 'Deine Akte Ilić ist hier spannend: Mit 52 Jahren kann die Anspruchsdauer länger sein als bei Jüngeren.';
   }
   if (ri === 4) {
@@ -3158,7 +3405,7 @@ function makeRng(seed) {
    Speicherung — eigenes Präfix, weil auf Codeberg Pages alle Repos eines
    Nutzers denselben Origin teilen
    ===================================================================== */
-const STORE_PREFIX = 'algLernland.';
+const STORE_PREFIX = TEST ? 'algLernland.test.' : 'algLernland.';
 const store = {
   m: {},
   read(k, d) {
@@ -3275,7 +3522,7 @@ const FALL = {
        'Am <b>Freitag, 29.01.2027</b>, kündigt sie selbst zum <b>28.02.2027</b>.',
        'Am <b>Dienstag, 02.02.2027</b>, meldet sie sich online arbeitsuchend.',
        'Am <b>Montag, 08.02.2027</b>, meldet sie sich im Fachportal der BA mit sicherer Identifizierung arbeitslos, für die Zeit ab dem 01.03.2027.'],
-      ['Betriebliche Ausbildung zur Kauffrau im Einzelhandel bis <b>30.04.2025</b>.',
+      ['Betriebliche Ausbildung zur Kauffrau im Einzelhandel vom <b>01.05.2022 bis 30.04.2025</b>.',
        'Danach acht Monate auf Reisen, <b>01.05. bis 31.12.2025</b>, ohne Beschäftigung.',
        'Versicherungspflichtig beschäftigt vom <b>01.01.2026 bis 28.02.2027</b>.']
     ],
@@ -3315,7 +3562,7 @@ const FALL = {
        'Das Vertragsende kennt er seit Vertragsbeginn.',
        'Am <b>14.01.2027</b> meldet er sich arbeitsuchend.',
        'Am <b>Montag, 03.05.2027</b>, meldet er sich persönlich arbeitslos.'],
-      ['Angestellt und versicherungspflichtig bis <b>31.05.2025</b>.',
+      ['Seit vielen Jahren durchgehend angestellt und versicherungspflichtig bis <b>31.05.2025</b>.',
        'Vom <b>01.06.2025 bis 30.06.2026</b> selbständig, ohne Antrag auf Weiterversicherung.',
        'Befristet versicherungspflichtig beschäftigt vom <b>01.07.2026 bis 30.04.2027</b>.']
     ],
@@ -3360,7 +3607,7 @@ const FALL_TEIL2 = {
       ['Steuerklasse I, eine Tochter (6 Jahre).',
        'Bemessungsrahmen <b>01.04.2026 bis 31.03.2027</b>, alle Monate sind abgerechnet (365 Kalendertage).',
        'Entgelt darin: 12 Monatsgehälter à 3.100 € und 1.550 € Weihnachtsgeld.',
-       'Zum Abschied: Abfindung 6.000 € und Urlaubsabgeltung 980 €.',
+       'Zum Abschied: Abfindung 6.000 €.',
        'Lohnsteuer laut Vorgabe: 13,52 € täglich.'],
       ['Bei Entstehung des Anspruchs ist er <b>34 Jahre</b> alt.',
        'Erweiterte Rahmenfrist <b>31.03.2027 bis 01.04.2022</b>: durchgehend versicherungspflichtig, 1.826 Kalendertage.'],
@@ -3368,7 +3615,7 @@ const FALL_TEIL2 = {
        'Seit 01.04.2027 bekommt er Arbeitslosengeld.',
        'Den Meldetermin am <b>Freitag, 09.07.2027</b>, versäumt er. Die Einladung enthielt eine Rechtsfolgenbelehrung. Er sagt, er habe den Termin vergessen.'],
       ['Arbeitslosengeld laut Akte: 1.435,20 € im vollen Monat.',
-       'Im <b>Juni 2027</b> hilft er 10 Stunden pro Woche im Getränkemarkt aus: 520 € brutto, keine Steuern, keine Sozialversicherung.',
+       'Im <b>Juni 2027</b> hilft er 8 Stunden pro Woche im Getränkemarkt aus: 520 € brutto, keine Steuern, keine Sozialversicherung.',
        'Er fährt an 8 Tagen je 8 km einfache Strecke.',
        'Für seine Tochter bekommt er Kindergeld.'],
       ['Alle Prüfvermerke aus den sechs Gebieten liegen vor.',
@@ -3379,7 +3626,7 @@ const FALL_TEIL2 = {
         o: [['106,16 € (38.750 € : 365)'],
             ['122,60 €', 'Da steckt die Abfindung mit drin. Sie gibt es wegen der Beendigung und bleibt außer Betracht (§ 151 Abs. 2 Nr. 1).'],
             ['101,92 €', 'Da fehlt das Weihnachtsgeld. Einmalzahlungen im Bemessungszeitraum gehören dazu.']],
-        v: '106,16 € täglich', n: '12 × 3.100 € + 1.550 € = 38.750 €, geteilt durch 365 Kalendertage. Abfindung und Urlaubsabgeltung bleiben draußen.' },
+        v: '106,16 € täglich', n: '12 × 3.100 € + 1.550 € = 38.750 €, geteilt durch 365 Kalendertage. Die Abfindung bleibt draußen.' },
       le: { q: 'Wie hoch ist das Leistungsentgelt?',
         o: [['71,41 €'],
             ['92,64 €', 'Die Sozialversicherungspauschale von 20 Prozent fehlt.'],
@@ -3419,7 +3666,7 @@ const FALL_TEIL2 = {
         o: [['Nur der Lohn aus dem Getränkemarkt'],
             ['Lohn und Kindergeld', 'Kindergeld ist kein Einkommen aus einer Erwerbstätigkeit. Angerechnet wird nur Erwerbseinkommen (§ 155).'],
             ['Nichts, unter 15 Stunden bleibt alles frei', 'Unter 15 Stunden bleibt er beschäftigungslos. Der Verdienst wird trotzdem angerechnet, soweit er den Freibetrag übersteigt.']],
-        v: 'Getränkemarkt 520 € · bleibt beschäftigungslos', n: '10 Wochenstunden liegen unter 15 (§ 138 Abs. 3). Das Kindergeld bleibt außen vor.' },
+        v: 'Getränkemarkt 520 € · bleibt beschäftigungslos', n: '8 Wochenstunden liegen unter 15 (§ 138 Abs. 3). Das Kindergeld bleibt außen vor.' },
       anr: { q: 'Wie hoch ist der Anrechnungsbetrag?',
         o: [['330,68 €'],
             ['355,00 €', 'Die Fahrkosten fehlen: 8 Tage × 8 km × 0,38 € = 24,32 €.'],
@@ -3457,12 +3704,12 @@ const FALL_TEIL2 = {
        'Das <b>Februargehalt</b> von 2.450 € war beim Ausscheiden noch nicht abgerechnet.',
        'Urlaubsabgeltung: 450 €. Lohnsteuer laut Vorgabe: 8,21 € täglich.'],
       ['Bei Entstehung des Anspruchs ist sie <b>27 Jahre</b> alt.',
-       'Erweiterte Rahmenfrist: Ausbildung und Einzelhandel ergeben 1.522 Kalendertage Versicherungspflicht.'],
+       'Erweiterte Rahmenfrist: Ausbildung und Einzelhandel ergeben 1.520 Kalendertage Versicherungspflicht.'],
       ['Sie kündigt zum 28.02.2027 selbst. Grund: Sie hatte keine Lust mehr auf die Schichtarbeit.',
        'Eine neue Stelle hatte sie nicht in Aussicht.',
        'Arbeitsuchend gemeldet hat sie sich rechtzeitig.'],
       ['Arbeitslosengeld laut Akte: 1.029,30 € im vollen Monat, die Sperrzeit ist vorbei.',
-       'Im <b>Juni 2027</b> kellnert sie 12 Stunden pro Woche: 650 € brutto, Steuern und Sozialversicherung 128,40 €.',
+       'Im <b>Juni 2027</b> kellnert sie 10 Stunden pro Woche: 650 € brutto, Steuern und Sozialversicherung 128,40 €.',
        'Für Arbeitskleidung gibt sie 30 € aus.',
        'Von ihrem Sparkonto bekommt sie 80 € Zinsen.'],
       ['Alle Prüfvermerke aus den sechs Gebieten liegen vor.',
@@ -3484,11 +3731,11 @@ const FALL_TEIL2 = {
             ['67 %: 38,32 € täglich, 1.149,60 € im Monat', 'Frau Brandt hat keine Kinder. Es gilt der allgemeine Leistungssatz (§ 149 Nr. 2).'],
             ['60 %: 49,05 € täglich, 1.471,50 € im Monat', 'Die 60 Prozent werden vom Leistungsentgelt berechnet, nicht vom Bemessungsentgelt.']],
         v: '34,31 € täglich · 1.029,30 € im Monat', n: '60 % von 57,19 €, ein voller Monat mit 30 Tagen.' },
-      vpv: { q: 'Wie viele Monate Versicherungspflicht ergeben die 1.522 Kalendertage?',
-        o: [['50 Monate, Rest 22 Tage'],
-            ['51 Monate', 'Es zählen nur volle Monate zu 30 Tagen: 50 × 30 = 1.500, 22 Tage bleiben übrig (§ 339).'],
+      vpv: { q: 'Wie viele Monate Versicherungspflicht ergeben die 1.520 Kalendertage?',
+        o: [['50 Monate, Rest 20 Tage'],
+            ['51 Monate', 'Es zählen nur volle Monate zu 30 Tagen: 50 × 30 = 1.500, 20 Tage bleiben übrig (§ 339).'],
             ['22 Monate', 'Das war die Zahl für die Anwartschaft in der 30-monatigen Rahmenfrist. Für die Anspruchsdauer zählt die erweiterte Rahmenfrist von fünf Jahren.']],
-        v: '50 Monate (Rest 22 Tage)', n: '1.522 : 30 = 50 volle Monate.' },
+        v: '50 Monate (Rest 20 Tage)', n: '1.520 : 30 = 50 volle Monate.' },
       ad: { q: 'Wie lange dauert ihr Anspruch, bevor eine mögliche Sperrzeit eingerechnet wird?',
         o: [['12 Monate = 360 Tage'],
             ['24 Monate = 720 Tage', 'Versicherungszeit hätte sie genug, aber 24 Monate gibt es erst ab dem vollendeten 58. Lebensjahr.'],
@@ -3512,8 +3759,8 @@ const FALL_TEIL2 = {
       ne: { q: 'Was zählt im Juni als Nebeneinkommen?',
         o: [['Nur der Kellnerlohn'],
             ['Kellnerlohn und Zinsen', 'Zinsen sind müheloses Einkommen. Angerechnet wird nur Erwerbseinkommen.'],
-            ['Nichts, sie verliert den Anspruch, weil sie mehr als 633 € verdient', 'Für die Beschäftigungslosigkeit zählen die Stunden, nicht der Verdienst. 12 Stunden liegen unter 15.']],
-        v: 'Kellnerlohn 650 € · bleibt beschäftigungslos', n: '12 Wochenstunden liegen unter 15 (§ 138 Abs. 3). Die Zinsen bleiben außen vor.' },
+            ['Nichts, sie verliert den Anspruch, weil sie mehr als 633 € verdient', 'Für die Beschäftigungslosigkeit zählen die Stunden, nicht der Verdienst. 10 Stunden liegen unter 15.']],
+        v: 'Kellnerlohn 650 € · bleibt beschäftigungslos', n: '10 Wochenstunden liegen unter 15 (§ 138 Abs. 3). Die Zinsen bleiben außen vor.' },
       anr: { q: 'Wie hoch ist der Anrechnungsbetrag?',
         o: [['326,60 €'],
             ['406,60 €', 'Die Zinsen gehören nicht dazu.'],
@@ -3549,9 +3796,9 @@ const FALL_TEIL2 = {
        'Der <b>Sohn seiner Frau</b> (23) ist in Ausbildung und wohnt bei ihnen.',
        'Bemessungsrahmen <b>01.05.2026 bis 30.04.2027</b>, davon Mai und Juni 2026 selbständig, ab 01.07.2026 befristet beschäftigt.',
        'Entgelt: 10 Monatsgehälter à 4.200 € und 2.100 € Jahressonderzahlung. Gewinn aus der Selbständigkeit: 3.000 €.',
-       'Urlaubsabgeltung: 1.300 €. Lohnsteuer laut Vorgabe: 12,48 € täglich.'],
+       'Lohnsteuer laut Vorgabe: 12,48 € täglich.'],
       ['Bei Entstehung des Anspruchs ist er <b>52 Jahre</b> alt.',
-       'Erweiterte Rahmenfrist: Befristung, davor 13 Monate selbständig ohne Antragspflichtversicherung, davor angestellt. Versicherungspflichtig waren 1.425 Kalendertage.'],
+       'Erweiterte Rahmenfrist: Befristung, davor 13 Monate selbständig ohne Antragspflichtversicherung, davor angestellt. Versicherungspflichtig waren 1.431 Kalendertage.'],
       ['Seine Befristung ist am 30.04.2027 ausgelaufen.',
        'Arbeitsuchend gemeldet hat er sich am 14.01.2027, persönlich arbeitslos am Montag, 03.05.2027.',
        'Im Bezug nimmt er alle Termine wahr.'],
@@ -3578,11 +3825,11 @@ const FALL_TEIL2 = {
             ['60 %: 62,15 € täglich, 1.864,50 € im Monat', 'Auch das Kind des Ehegatten zählt, solange es ein Kind im Sinne des § 32 EStG ist. Ein 23-Jähriger in Ausbildung ist das noch (§ 149 Nr. 1).'],
             ['67 %: 97,20 € täglich, 2.916,00 € im Monat', 'Die 67 Prozent werden vom Leistungsentgelt berechnet, nicht vom Bemessungsentgelt.']],
         v: '69,40 € täglich · 2.082,00 € im Monat', n: '67 % von 103,58 €, ein voller Monat mit 30 Tagen.' },
-      vpv: { q: 'Wie viele Monate Versicherungspflicht ergeben die 1.425 Kalendertage?',
-        o: [['47 Monate, Rest 15 Tage'],
+      vpv: { q: 'Wie viele Monate Versicherungspflicht ergeben die 1.431 Kalendertage?',
+        o: [['47 Monate, Rest 21 Tage'],
             ['60 Monate', 'Die 13 Monate Selbständigkeit ohne Antragspflichtversicherung zählen nicht mit (§ 28a).'],
-            ['48 Monate', 'Es zählen nur volle Monate zu 30 Tagen: 47 × 30 = 1.410, 15 Tage bleiben übrig (§ 339).']],
-        v: '47 Monate (Rest 15 Tage)', n: '1.425 : 30 = 47 volle Monate.' },
+            ['48 Monate', 'Es zählen nur volle Monate zu 30 Tagen: 47 × 30 = 1.410, 21 Tage bleiben übrig (§ 339).']],
+        v: '47 Monate (Rest 21 Tage)', n: '1.431 : 30 = 47 volle Monate.' },
       ad: { q: 'Wie lange dauert sein Anspruch?',
         o: [['15 Monate = 450 Tage'],
             ['18 Monate = 540 Tage', 'Für 18 Monate müsste er das 55. Lebensjahr vollendet haben.'],
@@ -4519,13 +4766,17 @@ function paintHero(H, dir, frame, bob) {
       rect(4, hl, 2, 1, hand[0]); rect(14, hr, 2, 1, hand[1]);
     } else {
       px(5, y0, sl[1]); px(14, y0, sl[2]);
-      rect(4, y0 + 1, 2, hl - y0 - 1, sl[1]); for (let y = y0 + 1; y < hl; y++) px(4, y, sl[0]);
+      if (H.wave) {                                  // linker Arm winkt (Abspann), zwei Stellungen
+        const w = H.wave === 2 ? 1 : 0;
+        list([4, y0 + 1, 3, y0 + 1, 3, y0, 2, y0, 2, y0 - 1], sl[1]); list([3, y0 - 1, 1 + w, y0 - 2, 2 + w, y0 - 2], sl[0]);
+        list([1 + w, y0 - 3, 2 + w, y0 - 3, 1 + w, y0 - 4], S[0]); px(2 + w, y0 - 4, S[1]);
+      } else { rect(4, y0 + 1, 2, hl - y0 - 1, sl[1]); for (let y = y0 + 1; y < hl; y++) px(4, y, sl[0]); }
       rect(14, y0 + 1, 2, hr - y0 - 1, sl[2]); for (let y = y0 + 1; y < hr; y++) px(14, y, sl[1]);
-      rect(4, hl, 2, 1, hand[0]); rect(14, hr, 2, 1, hand[1]);
-      if (H.outfit === 'sweater' || H.outfit === 'puffer' || H.outfit === 'jacket') { rect(4, hl - 1, 2, 1, O[2]); rect(14, hr - 1, 2, 1, O[2]); }
-      if (H.outfit === 'puffer') { for (let y = y0 + 1; y < Math.min(hl, hr) - 1; y++) { px(3, y, O[1]); px(16, y, O[2]); } }
+      if (!H.wave) rect(4, hl, 2, 1, hand[0]); rect(14, hr, 2, 1, hand[1]);
+      if (H.outfit === 'sweater' || H.outfit === 'puffer' || H.outfit === 'jacket') { if (!H.wave) rect(4, hl - 1, 2, 1, O[2]); rect(14, hr - 1, 2, 1, O[2]); }
+      if (H.outfit === 'puffer') { for (let y = y0 + 1; y < Math.min(hl, hr) - 1; y++) { if (!H.wave) px(3, y, O[1]); px(16, y, O[2]); } }
       if (H.outfit === 'polo') {
-        for (let y = y0 + 3; y < hl; y++) { px(4, y, S[0]); px(5, y, S[1]); }
+        if (!H.wave) for (let y = y0 + 3; y < hl; y++) { px(4, y, S[0]); px(5, y, S[1]); }
         for (let y = y0 + 3; y < hr; y++) { px(14, y, S[1]); px(15, y, S[2]); }
       }
     }
@@ -5628,7 +5879,7 @@ function sizeAvatar() {
 /* =====================================================================
    Zustand der Tore
    ===================================================================== */
-function gateOpen(i) { return passed.has(REGIONS[i].name); }
+function gateOpen(i) { return TEST || passed.has(REGIONS[i].name); }
 function regionReachable(i) { for (let k = 0; k < i; k++) if (!gateOpen(k)) return false; return true; }
 function regionTopics(i) { return entities.filter(e => e.kind === 'topic' && e.region === i); }
 function pointReached(p) {
@@ -5642,7 +5893,7 @@ function refreshSpots() {
   entities.forEach(e => {
     e.el.classList.toggle('visited', visited.has(e.id));
     if (e.kind === 'quiz') {
-      const open = regionDone(e.region) && (e.region > 0 || !!akte), won = passed.has(e.stage);
+      const open = TEST || (regionDone(e.region) && (e.region > 0 || !!akte)), won = passed.has(e.stage);
       e.el.classList.toggle('locked', !open);
       e.el.classList.toggle('passed', won);
       e.el.classList.toggle('ready', open && !won);
@@ -6366,6 +6617,7 @@ function updateSeeThrough() {
 }
 let lastT = 0;
 function loop(now) {
+  if (finale.live) { lastT = now; requestAnimationFrame(loop); return; }   // während der Vorstellung ruht die Karte
   const dt = Math.min((now - lastT) / 1000, .05) || 0;
   lastT = now;
   const moved = moveAvatar(dt);
@@ -6469,6 +6721,7 @@ stage.addEventListener('pointerleave', ev => { if (ev.pointerId === pointerId) {
 
 document.addEventListener('keydown', ev => {
   if (introOn) return;
+  if (ev.ctrlKey || ev.metaKey || ev.altKey) return;      // Tastenkürzel des Browsers nicht abfangen
   if (talkOn) { talkKey(ev); return; }
   if (modal.classList.contains('active')) { if (ev.key === 'Escape') closeModal(); return; }
   if ((ev.key === 'Enter' || ev.key === ' ') && ev.target && ev.target.closest && ev.target.closest('button')) return;
@@ -6743,8 +6996,7 @@ const SO_CASES = {
            ['sv', '− SV-Pauschale 20 %', '21,23 €'], ['lst', '− Lohnsteuer (Klasse I)', '13,52 €', 0, 1], ['le', 'Leistungsentgelt', '71,41 €', 1],
            ['satz', 'Leistungssatz', '67 %'], ['tag', 'Arbeitslosengeld täglich', '47,84 €', 1], ['mon', 'Arbeitslosengeld im vollen Monat', '1.435,20 €', 1]],
     chips: [{ l: '12 Monatsgehälter à 3.100 €', ok: true }, { l: 'Weihnachtsgeld 1.550 €', ok: true },
-            { l: 'Abfindung 6.000 €', ok: false, why: 'Die Abfindung gibt es wegen der Beendigung des Arbeitsverhältnisses. Sie bleibt außer Betracht (§ 151 Abs. 2 Nr. 1).' },
-            { l: 'Urlaubsabgeltung 980 €', ok: false, why: 'Die Urlaubsabgeltung ist kein beitragspflichtiges Arbeitsentgelt im Bemessungszeitraum.' }],
+            { l: 'Abfindung 6.000 €', ok: false, why: 'Die Abfindung gibt es wegen der Beendigung des Arbeitsverhältnisses. Sie bleibt außer Betracht (§ 151 Abs. 2 Nr. 1).' }],
     pickOk: 'Richtig beladen: 12 × 3.100 € + 1.550 € = 38.750,00 €. Das Weihnachtsgeld ist eine Einmalzahlung und zählt mit.',
     steps: [
       { task: 'Schritt 2: Wie hoch ist das tägliche Bemessungsentgelt?', fill: ['be'], ok: '38.750,00 € : 365 = 106,164… gerundet 106,16 €.',
@@ -6783,12 +7035,11 @@ const SO_CASES = {
            ['sv', '− SV-Pauschale 20 %', '29,01 €'], ['lst', '− Lohnsteuer (Klasse III)', '12,48 €', 0, 1], ['le', 'Leistungsentgelt', '103,58 €', 1],
            ['satz', 'Leistungssatz', '67 %'], ['tag', 'Arbeitslosengeld täglich', '69,40 €', 1], ['mon', 'Arbeitslosengeld im vollen Monat', '2.082,00 €', 1]],
     chips: [{ l: '10 Monatsgehälter (Juli bis April) à 4.200 €', ok: true }, { l: 'Jahressonderzahlung 2.100 €', ok: true },
-            { l: 'Gewinn aus der Selbständigkeit (Mai/Juni) 3.000 €', ok: false, why: 'Die Selbständigkeit war keine versicherungspflichtige Beschäftigung. Der BZR wird nur aus Beschäftigungen gebildet.' },
-            { l: 'Urlaubsabgeltung 1.300 €', ok: false, why: 'Die Urlaubsabgeltung ist kein beitragspflichtiges Arbeitsentgelt im Bemessungszeitraum.' }],
+            { l: 'Gewinn aus der Selbständigkeit (Mai/Juni) 3.000 €', ok: false, why: 'Die Selbständigkeit war keine versicherungspflichtige Beschäftigung. Der BZR wird nur aus Beschäftigungen gebildet.' }],
     pickOk: 'Richtig beladen: 10 × 4.200 € + 2.100 € = 44.100,00 €. Der BZR umfasst nur die Beschäftigung vom 01.07.2026 bis 30.04.2027, also 304 Kalendertage. Das sind mehr als 150 Tage, der Rahmen bleibt bei einem Jahr.',
     steps: [
       { task: 'Schritt 2: Wie hoch ist das tägliche Bemessungsentgelt?', fill: ['be'], ok: '44.100,00 € : 304 = 145,065… gerundet 145,07 €.',
-        o: [['145,07 €'], ['120,82 €', 'Geteilt durch 365? Die Selbständigkeit gehört nicht zum BZR, er hat nur 304 Kalendertage.'], ['149,34 €', 'Da ist die Urlaubsabgeltung mitgerechnet. Sie gehört nicht dazu.']] },
+        o: [['145,07 €'], ['120,82 €', 'Geteilt durch 365? Die Selbständigkeit gehört nicht zum BZR, er hat nur 304 Kalendertage.'], ['154,93 €', 'Da ist der Gewinn aus der Selbständigkeit mitgerechnet. Er gehört nicht dazu.']] },
       { task: 'Schritt 3: Wie hoch ist das Leistungsentgelt?', fill: ['sv', 'le'], ok: '145,07 € − 29,01 € (20 %) − 12,48 € Lohnsteuer = 103,58 €.',
         o: [['103,58 €'], ['132,59 €', 'Die SV-Pauschale von 20 Prozent fehlt.'], ['116,06 €', 'Die Lohnsteuer fehlt noch.']] },
       { task: 'Schritt 4: Welcher Leistungssatz gilt?', fill: ['satz'], ok: 'Genau, 67 Prozent. Der Sohn seiner Frau zählt: volljährig, aber in Ausbildung und unter 25 (§ 32 Abs. 4 EStG). Auch das Kind des Ehegatten löst den erhöhten Satz aus (§ 149 Nr. 1).',
@@ -6954,13 +7205,13 @@ const TW_CASES = {
       { task: 'Gedankenspiel: Wäre Herr Kaya bei Entstehung 50 Jahre alt gewesen, wie lang wäre dann sein Anspruch?', fill: ['was'], ok: 'Richtig, 15 Monate. Mit 30 Monaten Versicherungspflicht und dem vollendeten 50. Lebensjahr öffnet sich die nächste Etage.',
         o: [['15 Monate'], ['24 Monate', 'Für 24 Monate braucht es das vollendete 58. Lebensjahr.'], ['12 Monate', 'Ab dem vollendeten 50. Lebensjahr und 30 Monaten Versicherungspflicht geht es höher.']] }
     ] },
-  brandt: { titel: 'Akte Brandt', text: 'Lena Brandt, 27 Jahre. Anspruch ab 01.03.2027. In der erweiterten Rahmenfrist liegen ihre Ausbildung und die Stelle im Einzelhandel: 1.522 Kalendertage Versicherungspflicht. Annahme für diese Übung: Für die Eigenkündigung gab es keinen wichtigen Grund, es ist eine Sperrzeit wegen Arbeitsaufgabe von zwölf Wochen eingetreten.',
+  brandt: { titel: 'Akte Brandt', text: 'Lena Brandt, 27 Jahre. Anspruch ab 01.03.2027. In der erweiterten Rahmenfrist liegen ihre Ausbildung und die Stelle im Einzelhandel: 1.520 Kalendertage Versicherungspflicht. Annahme für diese Übung: Für die Eigenkündigung gab es keinen wichtigen Grund, es ist eine Sperrzeit wegen Arbeitsaufgabe von zwölf Wochen eingetreten.',
     vpv: 50, age: 27,
-    rows: [['rf', 'Erweiterte Rahmenfrist', '60 Monate'], ['vpv', 'Versicherungspflicht', '50 Monate, 22 Tage'], ['age', 'Lebensalter bei Entstehung', '27 Jahre', 0, 1],
+    rows: [['rf', 'Erweiterte Rahmenfrist', '60 Monate'], ['vpv', 'Versicherungspflicht', '50 Monate, 20 Tage'], ['age', 'Lebensalter bei Entstehung', '27 Jahre', 0, 1],
            ['ad', 'Anspruchsdauer', '12 Monate', 1], ['tage', 'in Tagen', '360 Tage'], ['min', '− Minderung (Sperrzeit)', '90 Tage'], ['rest', 'Verbleibende Dauer', '270 Tage', 1]],
     steps: [TW_RF,
-      { task: 'Wie viele Monate Versicherungspflicht sind 1.522 Kalendertage?', fill: ['vpv'], ok: '1.522 : 30 = 50 volle Monate (1.500 Tage), Rest 22 Tage.',
-        o: [['50 Monate und 22 Tage'], ['51 Monate', 'Es zählen nur volle Monate: 50 × 30 = 1.500 Tage, 22 Tage bleiben übrig.'], ['50,73 Monate', 'Umgerechnet wird in volle Monate und Resttage, nicht in Kommastellen.']] },
+      { task: 'Wie viele Monate Versicherungspflicht sind 1.520 Kalendertage?', fill: ['vpv'], ok: '1.520 : 30 = 50 volle Monate (1.500 Tage), Rest 20 Tage.',
+        o: [['50 Monate und 20 Tage'], ['51 Monate', 'Es zählen nur volle Monate: 50 × 30 = 1.500 Tage, 20 Tage bleiben übrig.'], ['50,67 Monate', 'Umgerechnet wird in volle Monate und Resttage, nicht in Kommastellen.']] },
       { type: 'tower', task: 'Tippe die Etage an, die Frau Brandt erreicht.', fill: ['ad'], ok: 'Genau, 12 Monate. Mehr ist mit 27 Jahren nicht drin, egal wie viele Monate sie hat.' },
       { task: 'Wie viele Tage sind das?', fill: ['tage'], ok: '12 Monate × 30 = 360 Tage.',
         o: [['360 Tage'], ['365 Tage', 'Ein Monat entspricht 30 Tagen.'], ['336 Tage', 'Ein Monat entspricht 30 Tagen.']] },
@@ -6969,15 +7220,15 @@ const TW_CASES = {
       { task: 'Wie viele Tage Anspruch bleiben?', fill: ['rest'], ok: '360 − 90 = 270 Tage, also 9 Monate.',
         o: [['270 Tage'], ['276 Tage', 'Abgezogen werden 90 Tage, nicht 84.'], ['360 Tage', 'Die Minderung muss noch abgezogen werden.']] }
     ] },
-  ilic: { titel: 'Akte Ilić', text: 'Marko Ilić, 52 Jahre. Anspruch ab 01.05.2027. In der erweiterten Rahmenfrist: zuletzt zehn Monate befristet beschäftigt, davor 13 Monate selbständig (ohne Antragspflichtversicherung), davor angestellt. Versicherungspflichtig waren 1.425 Kalendertage.',
+  ilic: { titel: 'Akte Ilić', text: 'Marko Ilić, 52 Jahre. Anspruch ab 01.05.2027. In der erweiterten Rahmenfrist: zuletzt zehn Monate befristet beschäftigt, davor 13 Monate selbständig (ohne Antragspflichtversicherung), davor angestellt. Versicherungspflichtig waren 1.431 Kalendertage.',
     vpv: 47, age: 52,
-    rows: [['rf', 'Erweiterte Rahmenfrist', '60 Monate'], ['self', 'Selbständigkeit', 'zählt nicht'], ['vpv', 'Versicherungspflicht', '47 Monate, 15 Tage'], ['age', 'Lebensalter bei Entstehung', '52 Jahre', 0, 1],
+    rows: [['rf', 'Erweiterte Rahmenfrist', '60 Monate'], ['self', 'Selbständigkeit', 'zählt nicht'], ['vpv', 'Versicherungspflicht', '47 Monate, 21 Tage'], ['age', 'Lebensalter bei Entstehung', '52 Jahre', 0, 1],
            ['ad', 'Anspruchsdauer', '15 Monate', 1], ['tage', 'in Tagen', '450 Tage', 1]],
     steps: [TW_RF,
       { task: 'Zählen die 13 Monate Selbständigkeit für die Anspruchsdauer mit?', fill: ['self'], ok: 'Richtig. Ohne freiwillige Weiterversicherung auf Antrag (§ 28a) war die Selbständigkeit nicht versicherungspflichtig.',
         o: [['Nein, sie war nicht versicherungspflichtig'], ['Ja, alle Erwerbszeiten zählen', 'Es zählen nur Versicherungspflichtverhältnisse.'], ['Ja, aber nur zur Hälfte', 'Eine solche Regel gibt es nicht. Sie zählt gar nicht.']] },
-      { task: 'Wie viele Monate Versicherungspflicht sind 1.425 Kalendertage?', fill: ['vpv'], ok: '1.425 : 30 = 47 volle Monate (1.410 Tage), Rest 15 Tage.',
-        o: [['47 Monate und 15 Tage'], ['48 Monate', 'Es zählen nur volle Monate: 47 × 30 = 1.410 Tage, 15 Tage bleiben übrig. Für 24 Monate Anspruch wären 48 nötig gewesen.'], ['47,5 Monate', 'Umgerechnet wird in volle Monate und Resttage.']] },
+      { task: 'Wie viele Monate Versicherungspflicht sind 1.431 Kalendertage?', fill: ['vpv'], ok: '1.431 : 30 = 47 volle Monate (1.410 Tage), Rest 21 Tage.',
+        o: [['47 Monate und 21 Tage'], ['48 Monate', 'Es zählen nur volle Monate: 47 × 30 = 1.410 Tage, 21 Tage bleiben übrig. Für 24 Monate Anspruch wären 48 nötig gewesen.'], ['47,7 Monate', 'Umgerechnet wird in volle Monate und Resttage.']] },
       { type: 'tower', task: 'Tippe die Etage an, die Herr Ilić erreicht.', fill: ['ad'], ok: 'Genau, 15 Monate. Für 18 Monate müsste er das 55. Lebensjahr vollendet haben, für 24 Monate fehlen Alter und Versicherungszeit.' },
       { task: 'Wie viele Tage sind das?', fill: ['tage'], ok: '15 Monate × 30 = 450 Tage.',
         o: [['450 Tage'], ['456 Tage', 'Ein Monat entspricht 30 Tagen. 15 × 30 = 450.'], ['365 Tage', 'Ein Monat entspricht 30 Tagen. 15 × 30 = 450.']] }
@@ -7191,7 +7442,7 @@ const UEBUNGEN = {
     mid: 'Trockenen Fußes drüben! Weiter zum nächsten Fall.', last: 'Geschafft. Auf Bjørns Steg brennen jetzt die Moorlichter.',
     cases: {
       brandt: { titel: 'Akte Brandt', text: 'Lena Brandt hat zum 28.02.2027 selbst gekündigt. Im Gespräch sagt sie, sie hatte keine Lust mehr auf die Schichtarbeit. Eine neue Stelle hatte sie nicht in Aussicht. Anspruch ab 01.03.2027.',
-        rows: [['vv', 'Verhalten', 'Arbeitsaufgabe (Nr. 1)'], ['wg', 'wichtiger Grund', 'nein'], ['dauer', 'Dauer', '12 Wochen, keine Verkürzung'], ['beg', 'Beginn', '01.03.2027'], ['end', 'Ende', '15.05.2027'], ['zahl', 'Zahlung ab', '24.05.2027', 1]],
+        rows: [['vv', 'Verhalten', 'Arbeitsaufgabe (Nr. 1)'], ['wg', 'wichtiger Grund', 'nein'], ['dauer', 'Dauer', '12 Wochen, keine Verkürzung'], ['beg', 'Beginn', '01.03.2027'], ['end', 'Ende', '23.05.2027'], ['zahl', 'Zahlung ab', '24.05.2027', 1]],
         steps: [
           { task: 'Liegt versicherungswidriges Verhalten vor?', fill: ['vv'], ok: 'Ja. Sie hat das Beschäftigungsverhältnis selbst gelöst und ist dadurch arbeitslos geworden (§ 159 Abs. 1 S. 2 Nr. 1).',
             o: [['Ja, Arbeitsaufgabe'], ['Nein, kündigen darf jeder', 'Darum geht es nicht. Wer selbst kündigt und dadurch arbeitslos wird, verhält sich versicherungswidrig.'], ['Ja, verspätete Arbeitsuchendmeldung', 'Sie hat sich rechtzeitig gemeldet, das hast du in Meldeheim geprüft.']] },
@@ -7257,10 +7508,10 @@ const UEBUNGEN = {
     note: 'Freibetrag 165 € im Monat (§ 155 Abs. 1). Fahrkosten seit 2026: 0,38 € je Kilometer der einfachen Strecke und Arbeitstag. Bei Selbständigen pauschal 30 % Betriebsausgaben.',
     mid: 'Ladung gewogen! Weiter zum nächsten Fall.', last: 'Alles verladen. Der Leuchtturm im Hafen leuchtet jetzt.',
     cases: {
-      kaya: { titel: 'Akte Kaya', text: 'Deniz Kaya, Arbeitslosengeld 1.435,20 € im Monat. Im Juni 2027 hilft er 10 Stunden pro Woche im Getränkemarkt aus: 520 € brutto, keine Steuern und keine Sozialversicherungsbeiträge. Er fährt an 8 Tagen je 8 km einfach. Außerdem bekommt er Kindergeld für seine Tochter.',
+      kaya: { titel: 'Akte Kaya', text: 'Deniz Kaya, Arbeitslosengeld 1.435,20 € im Monat. Im Juni 2027 hilft er 8 Stunden pro Woche im Getränkemarkt aus: 520 € brutto, keine Steuern und keine Sozialversicherungsbeiträge. Er fährt an 8 Tagen je 8 km einfach. Außerdem bekommt er Kindergeld für seine Tochter.',
         rows: [['bl', 'beschäftigungslos?', 'ja, unter 15 Std.'], ['ne', 'Nebeneinkommen brutto', '520,00 €'], ['st', '− Steuern und SV', '0,00 €', 0, 1], ['wk', '− Werbungskosten (Fahrten)', '24,32 €'], ['frei', '− Freibetrag', '165,00 €'], ['anr', 'Anrechnungsbetrag', '330,68 €', 1], ['algm', 'Alg im Juni ohne Anrechnung', '1.435,20 €', 0, 1], ['alg', 'Alg im Juni', '1.104,52 €', 1]],
         steps: [
-          { task: 'Ist Herr Kaya trotz Nebenjob noch beschäftigungslos?', fill: ['bl'], ok: 'Ja. 10 Stunden pro Woche liegen unter 15 (§ 138 Abs. 3).',
+          { task: 'Ist Herr Kaya trotz Nebenjob noch beschäftigungslos?', fill: ['bl'], ok: 'Ja. 8 Stunden pro Woche liegen unter 15 (§ 138 Abs. 3).',
             o: [['Ja, unter 15 Stunden'], ['Nein, jeder Job beendet die Arbeitslosigkeit', 'Tätigkeiten unter 15 Wochenstunden lassen die Beschäftigungslosigkeit bestehen.']] },
           { type: 'pick', task: 'Was wird als Nebeneinkommen angerechnet?', fill: ['ne'], confirm: 'Auf die Waage legen', ok: 'Richtig. Nur der Lohn aus dem Getränkemarkt ist Einkommen aus Erwerbstätigkeit.',
             chips: [{ l: 'Lohn aus dem Getränkemarkt 520 €', ok: true, miss: 'Der Aushilfslohn fehlt. Er ist Einkommen aus Erwerbstätigkeit.' },
@@ -7272,10 +7523,10 @@ const UEBUNGEN = {
           { task: 'Wie viel Arbeitslosengeld bekommt er für Juni?', fill: ['alg'], ok: '1.435,20 € − 330,68 € = 1.104,52 €.',
             o: [['1.104,52 €'], ['1.435,20 €', 'Der Anrechnungsbetrag wird vom monatlichen Arbeitslosengeld abgezogen.'], ['915,20 €', 'Abgezogen wird nur der Anrechnungsbetrag, nicht der ganze Lohn.']] }
         ] },
-      brandt: { titel: 'Akte Brandt', text: 'Lena Brandt, Arbeitslosengeld 1.029,30 € im Monat, die Sperrzeit ist vorbei. Im Juni 2027 kellnert sie 12 Stunden pro Woche: 650 € brutto, Steuern und Sozialversicherung 128,40 €. Für Arbeitskleidung gibt sie 30 € aus. Dazu kommen 80 € Zinsen von ihrem Sparkonto.',
+      brandt: { titel: 'Akte Brandt', text: 'Lena Brandt, Arbeitslosengeld 1.029,30 € im Monat, die Sperrzeit ist vorbei. Im Juni 2027 kellnert sie 10 Stunden pro Woche: 650 € brutto, Steuern und Sozialversicherung 128,40 €. Für Arbeitskleidung gibt sie 30 € aus. Dazu kommen 80 € Zinsen von ihrem Sparkonto.',
         rows: [['bl', 'beschäftigungslos?', 'ja, unter 15 Std.'], ['ne', 'Nebeneinkommen brutto', '650,00 €'], ['st', '− Steuern und SV', '128,40 €', 0, 1], ['wk', '− Werbungskosten (Kleidung)', '30,00 €'], ['frei', '− Freibetrag', '165,00 €'], ['anr', 'Anrechnungsbetrag', '326,60 €', 1], ['algm', 'Alg im Juni ohne Anrechnung', '1.029,30 €', 0, 1], ['alg', 'Alg im Juni', '702,70 €', 1]],
         steps: [
-          { task: 'Ist Frau Brandt trotz Nebenjob noch beschäftigungslos?', fill: ['bl'], ok: 'Ja. 12 Stunden pro Woche liegen unter 15.',
+          { task: 'Ist Frau Brandt trotz Nebenjob noch beschäftigungslos?', fill: ['bl'], ok: 'Ja. 10 Stunden pro Woche liegen unter 15.',
             o: [['Ja, unter 15 Stunden'], ['Nein, weil sie mehr als 633 € verdient', 'Für die Beschäftigungslosigkeit zählen die Stunden, nicht der Verdienst.']] },
           { type: 'pick', task: 'Was wird als Nebeneinkommen angerechnet?', fill: ['ne'], confirm: 'Auf die Waage legen', ok: 'Richtig. Der Kellnerlohn zählt, die Zinsen sind müheloses Einkommen.',
             chips: [{ l: 'Kellnerlohn 650 €', ok: true, miss: 'Der Kellnerlohn fehlt. Er ist Einkommen aus Erwerbstätigkeit.' },
@@ -7302,14 +7553,14 @@ const UEBUNGEN = {
           { task: 'Wie viel Arbeitslosengeld bekommt er für Juni?', fill: ['alg'], ok: '2.082,00 € − 465,00 € = 1.617,00 €.',
             o: [['1.617,00 €'], ['2.082,00 €', 'Der Anrechnungsbetrag wird vom monatlichen Arbeitslosengeld abgezogen.'], ['1.182,00 €', 'Abgezogen wird nur der Anrechnungsbetrag, nicht die ganzen Einnahmen.']] }
         ] },
-      lorenz: { titel: 'Fall Lorenz', text: 'Sophie Lorenz bezieht Arbeitslosengeld. Sie möchte vom 01.08. bis 28.08.2027 zu ihrer Schwester nach Portugal. Termine oder offene Vermittlungsvorschläge gibt es nicht. 2027 war sie noch nicht verreist.',
+      lorenz: { titel: 'Fall Lorenz', text: 'Sophie Lorenz bezieht Arbeitslosengeld. Sie möchte vom 01.05. bis 28.05.2027 zu ihrer Schwester nach Portugal. Termine oder offene Vermittlungsvorschläge gibt es nicht. 2027 war sie noch nicht verreist.',
         rows: [['ort', 'zeit- und ortsnah?', 'nein'], ['zust', 'Zustimmung der Agentur', 'ja, vorher einholen'], ['tage', 'Abwesenheit', '28 Kalendertage'], ['alg', 'Arbeitslosengeld', 'für 21 Tage, 7 Tage nicht', 1], ['was', 'Gedankenspiel: 49 Tage', 'kein Alg für den ganzen Zeitraum']],
         steps: [
           { task: 'Liegt Portugal im zeit- und ortsnahen Bereich?', fill: ['ort'], ok: 'Nein. Zeit- und ortsnah ist nur der Tagespendelbereich der Agentur (§ 2 EAO).',
             o: [['Nein'], ['Ja, innerhalb der EU ist man erreichbar', 'Entscheidend ist, ob sie die Agentur täglich ohne unzumutbaren Aufwand erreichen kann.']] },
           { task: 'Was braucht sie für die Reise?', fill: ['zust'], ok: 'Die vorherige Zustimmung der Agentur. Weil keine Termine anstehen, steht der Eingliederung nichts entgegen (§ 3 EAO).',
             o: [['Die vorherige Zustimmung der Agentur'], ['Nichts, Urlaub ist Privatsache', 'Außerhalb des zeit- und ortsnahen Bereichs braucht es die vorherige Zustimmung.'], ['Gar keine Chance, Urlaub ist im Bezug verboten', 'Bis zu drei Wochen im Jahr sind mit Zustimmung möglich.']] },
-          { task: 'Wie viele Kalendertage ist sie weg?', fill: ['tage'], ok: 'Vom 01. bis 28.08. sind es 28 Kalendertage.',
+          { task: 'Wie viele Kalendertage ist sie weg?', fill: ['tage'], ok: 'Vom 01. bis 28.05. sind es 28 Kalendertage.',
             o: [['28'], ['27', 'Der erste und der letzte Tag zählen beide mit.'], ['21', 'Das ist die Grenze aus der EAO, nicht die Dauer der Reise.']] },
           { task: 'Für wie viele Tage bekommt sie Arbeitslosengeld?', fill: ['alg'], ok: 'Für 21 Tage. Bei 22 bis 42 Tagen wird die Verfügbarkeit nur für die ersten 21 Tage anerkannt.',
             o: [['Für 21 Tage, für 7 Tage nicht'], ['Für alle 28 Tage', 'Mehr als 21 Tage im Kalenderjahr werden nicht anerkannt.'], ['Für keinen Tag', 'Das gilt erst bei mehr als 42 Tagen am Stück.']] },
@@ -7597,22 +7848,29 @@ function openStamps() {
 function openCertificate() {
   lastFocused = document.activeElement;
   const a = akteById(akte);
-  modalTitle.textContent = 'Urkunde';
+  modalTitle.textContent = 'Deine Urkunde';
   modalTag.textContent = 'Lernland gemeistert';
-  let html = '<div class="urk">' + PASSFOTO_HTML + widmungHtml('widm') +
-    '<p><b>' + hero.name + '</b> hat alle sieben Gebiete durchquert, sechs Stempel gesammelt und die Abschlussprüfung bei Marcus bestanden' +
-    (a ? ', begleitet von der <b>' + a.titel + '</b>' : '') + '.</p>' +
-    '<dl class="credits"><dt>Fachausbilder PDL</dt><dd>Marcus</dd><dt>Das Team im Lernland</dt>';
-  for (let i = 0; i < LAST; i++) html += '<dd>' + REGIONS[i].keeper.name + ' · ' + REGIONS[i].keeper.cls + '</dd>';
-  if (karinFound()) html += '<dt>Gehirnhälften-Spruch</dt><dd>ein Sprachmodell, weitererzählt von Karin, in den Unterricht geschmuggelt von Marcus</dd>';
-  html += '<dt>Idee und Umsetzung</dt><dd>' + AUTHOR + '</dd></dl>';
-  if (bohnetHonor()) html += '<p class="urk-honor">Ehrentitel: <b>Ehren-Pauschalisierungs-Bohnet</b><small>Alle Fristenübungen ohne Tipp gelöst</small></p>';
-  html += '<p class="urk-quote">„' + swabHtml(store.read('gipfelPerfekt', '') ? '⟨Einfach geisteskrank!⟩' : '⟨Des ballert!⟩') + '“ <span>Marcus</span></p></div>';
-  modalBody.innerHTML = html;
+  modalBody.innerHTML =
+    '<label class="urk-form" for="urk-name">Dein Name auf der Urkunde' +
+      '<input type="text" id="urk-name" maxlength="60" autocomplete="name" enterkeyhint="done">' +
+      '<small>Wird nur hier angezeigt und nicht gespeichert.</small></label>' +
+    '<article class="urk-blatt" aria-label="Urkunde">' +
+      '<p class="u-ort">Lernland Arbeitslosengeld</p><h3>Urkunde</h3>' +
+      '<p class="u-name" id="urk-wer"></p>' +
+      '<p>hat alle sieben Gebiete durchquert, sechs Stempel gesammelt und die Abschlussprüfung auf dem Prüfungsgipfel bestanden' +
+      (a ? ', begleitet von der <b>' + a.titel + '</b>' : '') + '.</p>' +
+      (bohnetHonor() ? '<p class="urk-honor">Ehrentitel: <b>Ehren-Pauschalisierungs-Bohnet</b><small>Alle Fristenübungen ohne Tipp gelöst</small></p>' : '') +
+      '<p class="urk-quote">„' + swabHtml(store.read('gipfelPerfekt', '') ? '⟨Einfach geisteskrank!⟩' : '⟨Des ballert!⟩') + '“ <span>Marcus</span></p>' +
+      '<div class="u-fuss"><span class="u-feld"><b>' + urkundeDatum() + '</b>Datum</span>' +
+        '<span class="u-siegel" aria-hidden="true">GEPRÜFT<br>SGB III</span>' +
+        '<span class="u-feld"><b class="hand">Marcus</b>Fachausbilder PDL</span></div>' +
+    '</article>';
+  const wer = document.getElementById('urk-wer'), feld = document.getElementById('urk-name');
+  wer.textContent = hero.name; feld.placeholder = hero.name;
+  feld.addEventListener('input', () => { wer.textContent = feld.value.trim() || hero.name; });
   modalBody.scrollTop = 0;
-  setFooter([{ label: 'Weiterspielen', fn: closeModal }]);
+  setFooter([{ label: 'Drucken', cls: 'btn-ghost', fn: urkundeDrucken }, { label: 'Weiterspielen', fn: () => { closeModal(); showHint('Sprich Marcus auf dem Gipfel an, wenn du den letzten Vorhang noch einmal sehen möchtest.'); } }]);
   showModal();
-  passfotoStart();
 }
 
 /* ---- Passfoto: erst Pixelporträt, dann Stufe für Stufe scharf gestellt ---- */
@@ -7720,7 +7978,7 @@ function shuffledIndexes(n) {
    ===================================================================== */
 const NPC_ASIDE = 96;
 function npcPlace(e) {
-  e.aside = passed.has(e.stage);
+  e.aside = TEST || passed.has(e.stage);
   e.y = BRIDGE_Y - (e.aside ? NPC_ASIDE : 0);
   e.el.style.transition = '';
   e.el.style.top = e.y + 'px';
@@ -8365,6 +8623,7 @@ function talkOpen(e) {
   setPortrait(k);
   talkEl.hidden = false;
   document.body.classList.add('talking');
+  lockBackground(true);
   talkBox.focus({ preventScroll: true });
 }
 function talkClose() {
@@ -8375,6 +8634,7 @@ function talkClose() {
   talkEl.hidden = true;
   talkEl.classList.remove('ok', 'bad');
   document.body.classList.remove('talking');
+  lockBackground(false);
   const e = talkEnt;
   talkEnt = null; talkStep = null;
   if (talkFocusBack && talkFocusBack.focus && talkFocusBack !== document.body) talkFocusBack.focus({ preventScroll: true });
@@ -8384,7 +8644,7 @@ function talkClose() {
     npcStepAside(e);
     setTimeout(() => { refreshSpots(); celebrate(ri); }, 350);
     if (ri < LAST) setTimeout(() => showHint('Der Schlagbaum ist oben. Der Weg nach „' + REGIONS[ri + 1].name + '“ ist frei.'), 1100);
-    else setTimeout(openCertificate, 1500);
+    else setTimeout(() => finale.ask(), 1500);
   } else refreshSpots();
   if (karinGo && e && e.kind === 'side') { karinGo = false; karinWalk(e); }
   if (e && e.kind === 'cameo' && e.revealed && !e.leaving) cameoExit(e);
@@ -8593,7 +8853,7 @@ function mentorTalk(e) {
   talkOpen(e);
   if (!akte) {
     chain([
-      'Servus, ' + hero.name + '! Willkommen im Lernland Arbeitslosengeld.',
+      'Ah, da bist du ja, ' + hero.name + '! Willkommen im Lernland Arbeitslosengeld.',
       'Ich bin Marcus, von der Ostalb, aus ⟨Oole⟩. Also Aalen, für die Nicht-Schwaben. Ich bin Fachausbilder PDL, kurz FAB, und begleite dich durchs Lernland.',
       'Vor dir liegt das SGB III, von der Arbeitslosmeldung bis zur Sperrzeit. Sieben Gebiete, und an jeder Stempelstelle wartet jemand aus unserem Team mit Fragen.'
     ], () => say('Allein ziehst du aber nicht los. Such dir eine Fallakte aus, die dich durch das ganze Lernland begleitet:',
@@ -8635,11 +8895,17 @@ function npcTalk(e) {
   const missing = regionTopics(ri).filter(t => !visited.has(t.id)).length;
   const qs = reg.quiz, need = needed(qs);
   talkOpen(e);
-  if (ri === 0 && !akte) {
+  if (TEST && last && !passed.has(reg.name)) {
+    say('Testmodus: Was möchtest du prüfen?',
+        [{ label: 'Die Abschlussprüfung', fn: () => npcQuizIntro(e) }, { label: 'Den letzten Vorhang', fn: () => { talkClose(); finale.start(); } },
+         { label: 'Die Urkunde', fn: () => { talkClose(); openCertificate(); } }, { label: 'Nichts, danke.', fn: talkClose }]);
+    return;
+  }
+  if (ri === 0 && !akte && !TEST) {
     say('Hallo, ' + hero.name + '! Ich bin ' + k.name + ', ' + k.cls + '. Bevor ich dich prüfe, brauchst du einen Fall: Marcus wartet vor seiner Akademie mit drei Fallakten.');
     return;
   }
-  if (missing) {
+  if (missing && !TEST) {
     say(fill(reg.intro[0], k), null, () =>
       say('Von hier geht es ' + dest + '. Dir ' + (missing === 1 ? 'fehlt aber noch eine Station' : 'fehlen aber noch ' + missing + ' Stationen') +
           ' in „' + reg.name + '“. Folge einfach dem Weg, ich warte hier auf dich.'));
@@ -8648,6 +8914,12 @@ function npcTalk(e) {
   if (passed.has(reg.name) && fallOffen(ri)) {
     say('Schön, dich wiederzusehen, ' + hero.name + '! In deiner ' + akteById(akte).titel + ' fehlt noch der Prüfvermerk aus „' + reg.name + '“. Tragen wir ihn nach?',
         [{ label: 'Akte aufschlagen', fn: () => { talkClose(); openFallpruefung(e); } }, { label: 'Nein, danke.', fn: talkClose }]);
+    return;
+  }
+  if (passed.has(reg.name) && last) {
+    say('Schön, dich wiederzusehen, ' + hero.name + '! Die Bühne steht noch. Was möchtest du?',
+        [{ label: 'Den letzten Vorhang ansehen', fn: () => { talkClose(); finale.start(); } }, { label: 'Meine Urkunde ansehen', fn: () => { talkClose(); openCertificate(); } },
+         { label: 'Die Fragen noch einmal hören', fn: () => npcQuiz(e) }, { label: 'Nichts, danke.', fn: talkClose }]);
     return;
   }
   if (passed.has(reg.name)) {
@@ -8703,6 +8975,7 @@ function npcQuiz(e) {
       visited.add(e.id);
       saveState();
       if (first) talkCelebrate = ri;
+      if (first && last) store.write('gipfelDatum', new Date().toISOString());
       if (last && correct === qs.length) store.write('gipfelPerfekt', '1');
       if (last && correct === qs.length) say('Alle ' + qs.length + ' richtig? ⟨Einfach geisteskrank,⟩ ' + hero.name + '! Damit hast du das ganze Lernland gemeistert. Herzlichen Glückwunsch!', null, null, 'ok');
       else say(correct + ' von ' + qs.length + ' richtig, ausgezeichnet, ' + hero.name + '! ' +
@@ -8728,6 +9001,9 @@ function openIndex() {
   REGIONS.forEach((reg, ri) => {
     const reach = regionReachable(ri);
     html += '<div class="idx-stage">' + reg.name + (reach ? '' : ' · noch verschlossen') + '</div>';
+    const mentor = entities.find(e => e.kind === 'mentor' && e.region === ri);
+    if (mentor) html += '<button class="idx-item' + (akte ? ' done' : '') + '" data-id="' + mentor.id + '"><span class="dot"></span><span>' + mentor.keeper.name + ' · ' +
+            (akte ? mentor.keeper.cls : 'Fallakte wählen') + '</span><span class="go">ansprechen</span></button>';
     entities.filter(e => e.region === ri && (e.kind === 'topic' || e.kind === 'bonus')).forEach(e => {
       const done = visited.has(e.id);
       html += '<button class="idx-item' + (done ? ' done' : '') + '" data-id="' + e.id + '"' + (reach ? '' : ' disabled') + '>' +
@@ -8749,12 +9025,31 @@ function openIndex() {
       avatar.x = e.x; avatar.y = Math.min(WORLD_H - 60, e.y + 62);
       look.x = look.y = 0;
       drawAvatar(); updateCamera(); cull(); updateMood(); updateNear(); drawMinimap();
-      setTimeout(() => (e.kind === 'quiz' ? npcTalk(e) : openTopic(e)), 120);
+      setTimeout(() => (e.kind === 'quiz' ? npcTalk(e) : e.kind === 'mentor' ? mentorTalk(e) : openTopic(e)), 120);
     });
   });
   setFooter([{ label: 'Schließen', fn: closeModal }]);
   showModal();
 }
+
+/* Hintergrund sperren, solange ein Fenster oder Gespräch offen ist */
+function lockBackground(on) {
+  ['.stage', '.topbar', '.minimap', '.actionbar'].forEach(q => { const n = document.querySelector(q); if (n) n.inert = on; });
+}
+/* Tab bleibt im offenen Fenster bzw. Gespräch (auch für Browser ohne inert) */
+document.addEventListener('keydown', ev => {
+  if (ev.key !== 'Tab' || introOn || finale.on) return;
+  const box = talkOn ? talkEl : modal.classList.contains('active') ? modal : null;
+  if (!box) return;
+  const list = Array.from(box.querySelectorAll('button, input, summary, a[href]')).filter(n => !n.disabled && n.getClientRects().length);
+  if (!list.length) return;
+  const first = list[0], last = list[list.length - 1], cur = document.activeElement;
+  let to = null;
+  if (!box.contains(cur)) to = first;
+  else if (ev.shiftKey && (cur === first || cur === talkBox)) to = last;
+  else if (!ev.shiftKey && cur === last) to = first;
+  if (to) { ev.preventDefault(); to.focus(); }
+}, true);
 
 function showModal() {
   try {                                                 // Registerlasche in der Farbe des Gebiets, in dem man gerade steht
@@ -8763,6 +9058,7 @@ function showModal() {
     document.getElementById('modal-reg').textContent = reg.name;
   } catch (er) { document.getElementById('modal-reg').textContent = ''; }
   modal.classList.add('active');
+  lockBackground(true);
   keys.left = keys.right = keys.up = keys.down = false;
   target = null; pendingEntity = null; stuckTime = 0;
   releaseStick();
@@ -8773,6 +9069,7 @@ function showModal() {
 }
 function closeModal() {
   modal.classList.remove('active');
+  lockBackground(false);
   bohnetPrep(null);
   if (pickerTimer) { clearInterval(pickerTimer); pickerTimer = null; }
   if (lastFocused && lastFocused.focus && lastFocused !== document.body) lastFocused.focus();
@@ -8835,7 +9132,9 @@ function musicToggle() {
 }
 function musicUi() {
   const hb = document.getElementById('btn-music'), ib = document.getElementById('intro-music');
-  if (!music.ok) { hb.hidden = true; ib.hidden = true; return; }
+  const fb = document.getElementById('fin-music'); fb.hidden = !music.ok; fb.setAttribute('aria-pressed', String(music.on));
+  hb.hidden = ib.hidden = !music.ok;
+  if (!music.ok) return;
   hb.setAttribute('aria-pressed', String(music.on)); ib.setAttribute('aria-pressed', String(music.on));
   hb.title = music.on ? 'Musik ausschalten' : 'Musik einschalten';
   document.body.classList.toggle('music-off', !music.on);
@@ -8845,7 +9144,7 @@ function musicUi() {
 document.getElementById('btn-music').addEventListener('click', ev => { ev.stopPropagation(); musicToggle(); });
 document.getElementById('intro-music').addEventListener('click', ev => { ev.stopPropagation(); if (music.on && !musicPlaying()) musicStart(); else musicToggle(); });
 document.addEventListener('visibilitychange', () => {
-  if (!music.el || !music.on || music.el.ended) return;
+  if (!music.el || !music.on || music.el.ended || music.hold) return;
   if (document.hidden) music.el.pause(); else if (music.el.currentTime > 0) music.el.play().catch(() => {});
 });
 ['pointerdown', 'keydown'].forEach(t => document.addEventListener(t, function first() {   // erste Geste startet die Musik
@@ -8926,7 +9225,7 @@ function resetAll() {
   AKTEN.forEach(a => store.write('fall.' + a.id, ''));
   store.write('karin', ''); store.write('karinDank', ''); store.write('karinFrage', ''); karinGo = false;
   store.write('kostueme', ''); cameoInit();
-  store.write('bohnet', ''); store.write('gipfelPerfekt', ''); store.write('gehirnhaelfte', '');
+  store.write('bohnet', ''); store.write('gipfelPerfekt', ''); store.write('gehirnhaelfte', ''); store.write('gipfelDatum', '');
   entities.forEach(e => { if (e.kind === 'quiz') npcPlace(e); });
   karinPlace(KARIN_ENT);
   avatar.x = START.x; avatar.y = START.y;
@@ -9195,6 +9494,590 @@ let introOn = true;
   });
   raf = requestAnimationFrame(frame);
 })();
+/* =====================================================================
+   DER LETZTE VORHANG (O16)
+   Frage auf dem Gipfel → Bühne → Abspann durch alle Gebiete → Schlussbild → Urkunde.
+   Texte und Song stehen ganz oben im Skript im Objekt FINALE.
+   Gezeichnet wird auf eine kleine Leinwand im Raster der Figuren; 1 Pixel = S Bildschirmpixel.
+   ===================================================================== */
+const finale = (function () {
+  const $ = id => document.getElementById(id);
+  const root = $('finale'), cv = $('fin-cv'), g = cv.getContext('2d');
+  const capEl = $('fin-cap'), cardEl = $('fin-card'), rollEl = $('fin-roll'), liedEl = $('fin-lied'), bildEl = $('fin-bild'), liveEl = $('fin-live');
+  const calm = () => document.body.classList.contains('reduced-motion');
+  const REST = ['.stage', '.topbar', '.minimap', '.hint', '.actionbar', '#modal', '#talk'];
+  let S = 4, W = 100, H = 200, on = false, live = false, paused = false, switching = false;
+  let beats = [], bi = -1, bt = 0, clock = 0, raf = 0, last = 0, akt = 'frage', run = 0, lied = null, introSave = null, outroEl = null;
+
+  /* ---------- kleine Helfer ---------- */
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const hx = h => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+  const mixc = (a, b, t) => { const A = hx(a), B = hx(b); return 'rgb(' + A.map((v, i) => Math.round(lerp(v, B[i], t))).join(',') + ')'; };
+  const mixh = (a, b, t) => { const A = hx(a), B = hx(b); return '#' + A.map((v, i) => Math.round(lerp(v, B[i], t)).toString(16).padStart(2, '0')).join(''); };
+  function hsh(x, y, s) { let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(s, 1442695041) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296; }
+  const R = (c, x, y, w, h, k) => { (k || g).fillStyle = c; (k || g).fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+  const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
+  function glow(x, y, r, col, k) {
+    k = k || g; k.save(); k.globalCompositeOperation = 'lighter';
+    const q = k.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, col); q.addColorStop(1, 'rgba(0,0,0,0)');
+    k.fillStyle = q; k.fillRect(x - r, y - r, r * 2, r * 2); k.restore();
+  }
+  const imgs = {};
+  function flora(kind, seed, arg) {                      // Pixelbild aus der Spielwelt, Originalraster
+    const key = kind + '|' + (seed || 0) + '|' + arg;
+    if (!imgs[key]) {
+      const f = FLORA.get(kind, seed || 0, arg), a = new Image(), b = f.crown ? new Image() : null;
+      a.src = f.base; if (b) b.src = f.crown;
+      imgs[key] = { a, b, w: Math.round(f.w / FLORA.PX), h: Math.round(f.h / FLORA.PX) };
+    }
+    return imgs[key];
+  }
+  function put(k, kind, seed, x, y, arg) {               // x = Mitte, y = Fuß
+    const f = flora(kind, seed, arg), px = Math.round(x - f.w / 2), py = Math.round(y - f.h);
+    if (f.a.complete && f.a.naturalWidth) k.drawImage(f.a, px, py);
+    if (f.b && f.b.complete && f.b.naturalWidth) k.drawImage(f.b, px, py);
+  }
+  const tints = new Map();
+  function tint(src, col) {                              // Figur einfärben (Silhouette, Dämmerung)
+    let m = tints.get(src); if (!m) { m = {}; tints.set(src, m); }
+    if (!m[col]) { const c = canvas(src.width, src.height), k = c.getContext('2d'); k.drawImage(src, 0, 0); k.globalCompositeOperation = 'source-atop'; k.fillStyle = col; k.fillRect(0, 0, c.width, c.height); m[col] = c; }
+    return m[col];
+  }
+  function waver(h, n) { return heroFrames(Object.assign({}, h, { id: h.id + '-wink' + n, wave: n })); }
+  function spr(h, pose, t, seed) {                       // Bild einer Figur: stehen, winken, gehen
+    if (pose === 'walk') return heroFrames(h).side[[1, 0, 2, 0][Math.floor(t * 7 + (seed || 0)) % 4]];
+    if (pose === 'up') return heroFrames(h).up[0];
+    if (pose === 'wave' && !h.art && h.outfit !== 'robe') return waver(h, calm() ? 1 : 1 + Math.floor(t * 4.5 + (seed || 0)) % 2).down[0];
+    return heroFrames(h).down[!calm() && Math.floor(t / .7 + (seed || 0)) % 2 ? 3 : 0];
+  }
+  function drawSpr(img, x, y, flip, sy) {                // x = Mitte, y = Fuß; sy < 1 = Verbeugung
+    const h = Math.round(img.height * (sy || 1)), X = Math.round(x - img.width / 2), Y = Math.round(y - h + 1);
+    if (flip) { g.save(); g.translate(X + img.width, Y); g.scale(-1, 1); g.drawImage(img, 0, 0, img.width, h); g.restore(); }
+    else g.drawImage(img, X, Y, img.width, h);
+  }
+
+  /* ---------- Fenstergröße ---------- */
+  function size() {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    S = akt === 'buehne' ? clamp(Math.round(Math.min(vw / 64, vh / 110)), 3, 12) : clamp(Math.round(Math.min(vw / 96, vh / 135)), 3, 9);
+    W = Math.ceil(vw / S); H = Math.ceil(vh / S);
+    if (W % 2) W++;
+    cv.width = W; cv.height = H; cv.style.width = W * S + 'px'; cv.style.height = H * S + 'px';
+    g.imageSmoothingEnabled = false;
+    if (akt === 'buehne') stageSize(); else tripSize();
+  }
+
+  /* =====================================================================
+     1. BÜHNE
+     ===================================================================== */
+  const ROLLEN = [                                       // Reihenfolge wie die Gebiete (CAMEOS)
+    { h: KOSTUEME.niko,     name: 'Niko',              sub: 'aus „Honig im Kopf“',          sky: ['#8fd0f2', '#d8f0e0'], hill: '#7fb88e', deco: [['haus', 1, -.34], ['eiche', 2, .36]] },
+    { h: KOSTUEME.baum,     name: 'Baum Nr. 13',       sub: 'sehr still gespielt',          sky: ['#7fc4b0', '#cfeec4'], hill: '#4f8a5e', deco: [['kiefer', 1, -.36], ['kiefer', 3, .34], ['waldeiche', 2, -.1]] },
+    { h: KOSTUEME.bergmann, name: 'Bergmann',          sub: 'frisch aus dem Stollen',       sky: ['#5b4a5a', '#b48a62'], hill: '#7a5c40', deco: [['hoehle', 0, -.22], ['lore', 1, .34]] },
+    { h: KOSTUEME.schaf,    name: 'Das kauende Schaf', sub: 'aus „Honig im Kopf“, ganz ohne Text', sky: ['#9ad4f4', '#e6f6d2'], hill: '#8cc07a', deco: [['apfel', 1, .34], ['zaun', 0, -.3]] },
+    { h: KOSTUEME.boese,    name: 'Der Bösewicht',     sub: 'aus „Tintenherz“',             sky: ['#241a3a', '#6a3a5a'], hill: '#2c2a3c', deco: [['totholz', 2, -.33], ['totholz', 5, .35]] },
+    { h: KOSTUEME.mallorca, name: 'Miss Mega Booty',   sub: 'Megapark, Mallorca, 2018',     sky: ['#4fb8e8', '#ffe2a8'], hill: '#e2cf9e', deco: [['boot', 0, .22], ['fass', 1, -.34]] }
+  ];
+  const ICH = { h: MARCUS_FINAL, name: 'Marcus', sub: 'als er selbst', sky: ['#1a1c4a', '#7a4a7c'], hill: '#3a3560', deco: [['laterne', 0, -.34], ['laterne', 0, .34]] };
+  const REIHE = () => HEROES.filter(h => h.id !== hero.id).concat([KOLLEGEN.k1, KOLLEGEN.k2, KOLLEGEN.k3, KOLLEGEN.k4, BJOERN, KOLLEGEN.k5, KARIN]);
+  let st = {};
+  function stageSize() {
+    const y0 = Math.max(15, Math.round(H * .19), W * S > 640 ? 0 : Math.ceil(166 / S)), sw = Math.min(W, 176), sx = Math.round((W - sw) / 2);
+    const fy = y0 + Math.min(66, Math.round(H * .47));
+    st = { y0, fy, sw, sx, cx: W / 2, floor: 13, conf: st.conf || [], pieces: null };
+    const breit = W * S > 640;                             // breit: Titel neben den Knöpfen, sonst darunter
+    capEl.style.top = breit ? '2px' : 'calc(env(safe-area-inset-top,0px) + 52px)';
+    capEl.style.height = breit ? (y0 - 3) * S - 4 + 'px' : Math.max(78, y0 * S - 54) + 'px';
+    /* Publikum von hinten, so viele Reihen wie Platz ist */
+    const ppl = REIHE(), seats = [], top = fy + st.floor + 31, rows = clamp(Math.floor((H + 15 - top) / 12) + 1, 1, 5);
+    let n = 0;
+    for (let r = 0; r < rows; r++) {
+      const gap = 16, cnt = Math.ceil(W / gap) + 1, off = r % 2 ? gap / 2 : 0;
+      for (let i = 0; i < cnt; i++) {
+        const x = W / 2 + (i - (cnt - 1) / 2) * gap + off;
+        const me = r === rows - 1 && Math.abs(x - W / 2) < gap / 2 + .1 && !seats.some(q => q.me);
+        seats.push({ x, y: (rows === 1 ? Math.min(H + 9, top) : top + r * 12), h: me ? hero : ppl[(n++ * 3 + r) % ppl.length], me, ph: hsh(i, r, 4) * 6, r });
+      }
+    }
+    st.seats = seats;
+  }
+  function curtain(open) {                               // open 0 … 1
+    const half = st.sw / 2, w = Math.max(half * .15, half * (1 - open * .86)), y = st.y0, h = st.fy + 7 - y;
+    const tone = ['#5e0c18', '#8c1422', '#b8202e', '#d23a48', '#b8202e', '#8c1422'];
+    [0, 1].forEach(side => {
+      for (let i = 0; i < Math.ceil(w); i++) {
+        const u = i / w * half / 8, c = tone[Math.floor((u - Math.floor(u)) * 6)];
+        const x = side ? st.sx + st.sw - 1 - i : st.sx + i, hem = Math.round(Math.sin(u * Math.PI * 2) * 1.2);
+        R(c, x, y, 1, h + hem); R('#f2cf62', x, y + h + hem - 3, 1, 2); R('#a87b26', x, y + h + hem - 1, 1, 1);
+      }
+      R('rgba(30,2,10,.28)', side ? st.sx + st.sw - w : st.sx, y + h - 22, w, 19);
+      if (open > .1) { const bx = side ? st.sx + st.sw - w : st.sx; R('#f2cf62', bx, y + h * .58, w, 2); R('#a87b26', bx, y + h * .58 + 2, w, 1); }
+    });
+  }
+  function drawStage(b, t) {
+    const { y0, fy, sw, sx, cx } = st, fl = st.floor;
+    R('#1d0d1c', 0, 0, W, H);
+    for (let y = 2; y < H; y += 7) for (let x = (y % 2) * 4; x < W; x += 8) R('#2a1428', x, y, 2, 3);   // Tapete
+    /* Kulisse */
+    const role = b.role || null, sky = role && !b.dark ? role.sky : ['#2a1c34', '#3c2440'], hill = role && !b.dark ? role.hill : '#2a1a30';
+    const n = 9, bh = fy - y0;
+    for (let i = 0; i < n; i++) R(mixc(sky[0], sky[1], i / (n - 1)), sx, y0 + bh * i / n, sw, bh / n + 1);
+    for (let x = 0; x < sw; x++) { const h = 9 + Math.sin(x * .07 + 1) * 4 + Math.sin(x * .17) * 2; R(hill, sx + x, fy - h, 1, h); }
+    g.save(); g.beginPath(); g.rect(sx, y0, sw, fy - y0 + 2); g.clip();
+    if (role && !b.dark) role.deco.forEach(d => put(g, d[0], d[1], cx + d[2] * Math.min(sw, 120), fy + 1, d[0] === 'hoehle' ? false : undefined));
+    R('rgba(20,10,34,.16)', sx, y0, sw, bh);
+    g.restore();
+    /* Bretter und Rampe */
+    for (let y = 0; y < fl; y++) R(y % 4 === 3 ? '#8a5730' : mixc('#c98a50', '#a86c3a', y / fl), sx, fy + y, sw, 1);
+    for (let x = 0; x < sw; x += 11) for (let y = 0; y < fl; y += 4) R('#8a5730', sx + (x + (y % 8 ? 5 : 0)) % sw, fy + y, 1, 3);
+    R('#5e3a20', sx, fy + fl, sw, 6); R('#f2cf62', sx, fy + fl, sw, 1); R('#3c2414', sx, fy + fl + 6, sw, 2);
+    /* Scheinwerfer */
+    const lit = b.lit === undefined ? 1 : b.lit, feet = fy + 9;
+    if (lit && role) {
+      g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgba(255,236,180,' + (.15 * lit) + ')';
+      g.beginPath(); g.moveTo(cx - 4, y0); g.lineTo(cx + 4, y0); g.lineTo(cx + 21, feet); g.lineTo(cx - 21, feet); g.fill();
+      g.fillStyle = 'rgba(255,232,160,' + (.36 * lit) + ')'; g.beginPath(); g.ellipse(cx, feet, 21, 4.5, 0, 0, 7); g.fill(); g.restore();
+    }
+    /* Marcus */
+    if (role) {
+      let pose = b.me ? 'wave' : 'stand', sy = 1, img;
+      const bow = !calm() && t > b.dur * .56 && t < b.dur * .9 ? Math.sin((t - b.dur * .56) / (b.dur * .34) * Math.PI) : 0;
+      if (b.me) { const q = t > 1.5 && t < 2.7 ? Math.sin((t - 1.5) / 1.2 * Math.PI) : 0; if (!calm()) sy = 1 - q * .17; if (q > .05) pose = 'stand'; }
+      else sy = 1 - bow * .17;
+      img = spr(role.h, pose, t, 0);
+      if (b.dark) img = tint(img, '#170c24');
+      const hop = b.me && !calm() && t > 3 ? Math.abs(Math.sin((t - 3) * 6)) * 2 : 0;
+      R('rgba(40,16,20,.4)', cx - 7, feet - 1, 14, 2);
+      if (!(t < .16 && !calm())) drawSpr(img, cx, feet - hop, false, sy);
+      if (b.dark) { g.font = '900 11px Nunito,sans-serif'; g.textAlign = 'center'; g.fillStyle = '#f2cf62'; g.fillText('?', cx, feet - 30); }
+      if (!calm() && t < .6) for (let i = 0; i < 9; i++) {  // Rauchwölkchen beim Kostümwechsel
+        const a = i / 9 * Math.PI * 2, d = 3 + t * 26, r = Math.max(0, 6 - t * 10);
+        g.fillStyle = i % 2 ? '#ffffff' : '#e4def0'; g.beginPath(); g.arc(cx + Math.cos(a) * d, feet - 14 + Math.sin(a) * d * .8, r, 0, 7); g.fill();
+      }
+    }
+    for (let x = sx + 6; x < sx + sw; x += 13) { R('#3a2414', x - 1, fy + fl - 1, 5, 3); R('#ffe9a0', x, fy + fl - 1, 3, 1); if (lit) glow(x + 1, fy + fl - 2, 7, 'rgba(255,214,120,.32)'); }
+    const op = b.open ? b.open(t) : 1; curtain(op);
+    /* Portal und Schabracke */
+    for (let x = 0; x < sw; x++) { const d = 6 + Math.round(Math.abs(Math.sin(x / sw * Math.PI * Math.round(sw / 17))) * 5); R(x % 6 < 2 ? '#8c1422' : '#b8202e', sx + x, y0, 1, d); R('#f2cf62', sx + x, y0 + d, 1, 2); }
+    R('#f2cf62', sx - 2, y0 - 3, sw + 4, 2); R('#a87b26', sx - 2, y0 - 1, sw + 4, 1);
+    if (sx > 4) [sx - 7, sx + sw].forEach(x => { R('#a87b26', x, y0 - 3, 7, fy + fl + 8 - y0); R('#f2cf62', x + 1, y0 - 3, 2, fy + fl + 8 - y0); R('#7a5518', x + 5, y0 - 3, 1, fy + fl + 8 - y0); });
+    /* Konfetti und Rosen */
+    if (!calm()) {
+      if (b.me && t > .8 && st.conf.length < 90 && Math.random() < .7) st.conf.push({ x: sx + Math.random() * sw, y: y0 + 8, vx: (Math.random() - .5) * 8, vy: 14 + Math.random() * 12, c: ['#ffd54f', '#ff8a65', '#4fc3f7', '#81c784', '#e57399', '#ffffff'][Math.floor(Math.random() * 6)], end: fy + 2 + Math.random() * (fl - 3) });
+      if (b.me && t > 1.2 && Math.random() < .12) { const a = Math.random() * 2 - 1; st.conf.push({ rose: 1, x: cx + a * 34, y: fy + 34, vx: -a * 12, vy: -46, gr: 60, c: '#e0384a', end: feet + 1 + Math.random() * 2 }); }
+      st.conf.forEach(p => {
+        if (!p.ruht && !paused) { if (p.gr) p.vy += p.gr * dtNow; p.x += p.vx * dtNow; p.y += p.vy * dtNow; if (p.y > p.end && p.vy > 0) { p.y = p.end; p.ruht = 1; } }
+        if (p.rose) { R('#3e8a4b', p.x, p.y, 3, 1); R(p.c, p.x - 2, p.y - 1, 2, 2); } else R(p.c, p.x, p.y, 1, p.ruht ? 1 : 2);
+      });
+    }
+    /* Publikum */
+    const clap = !!role && !b.dark;
+    st.seats.forEach(q => {
+      const up = clap && !calm() ? Math.max(0, Math.round(Math.sin(clock * (b.me ? 11 : 8) + q.ph) * (b.me ? 1.6 : .9))) : 0;
+      const im = heroFrames(q.h).up[0], y = q.y - up;
+      drawSpr(tint(im, q.me ? 'rgba(20,8,30,.16)' : 'rgba(20,8,30,' + (.62 - q.r * .07) + ')'), q.x, y, false);
+      if (up && Math.floor(clock * 8 + q.ph) % 2) R(q.h.skin[1], q.x - 1, y - 25, 2, 2);
+    });
+  }
+
+  /* =====================================================================
+     2. ABSPANN: ein Spaziergang durch alle Gebiete in den Abend hinein
+     ===================================================================== */
+  const GRENZEN = [300, 450, 600, 750, 900, 1052, 1e9], ZIEL = 1262, FUSS = 22;
+  const STOPPS = [
+    { ri: 0, x: 118,  who: [KOLLEGEN.k1], key: 'Anki' },
+    { ri: 0, x: 232,  who: [KARIN],       key: 'Karin' },
+    { ri: 1, x: 378,  who: [KOLLEGEN.k2], key: 'Valeska', cat: true },
+    { ri: 2, x: 528,  who: [KOLLEGEN.k3], key: 'Julia' },
+    { ri: 3, x: 678,  who: [KOLLEGEN.k4], key: 'Claudi' },
+    { ri: 4, x: 828,  who: [BJOERN],      key: 'Bjørn' },
+    { ri: 5, x: 978,  who: [KOLLEGEN.k5], key: 'Nadim' },
+    { ri: 6, x: 1108, who: null,          key: 'Azubis' }
+  ];
+  const KULISSE = [                                      // [Sorte, Variante, x, Fußhöhe auf dem Boden, Zustand]
+    ['eiche', 1, 14, 7], ['akademie', 0, 66, 8, true], ['blumen', 2, 112, 10], ['haus', 1, 168, 7], ['apfel', 2, 206, 8], ['haus', 4, 262, 7], ['zaun', 0, 292, 10],
+    ['kiefer', 1, 318, 8], ['waldeiche', 1, 344, 7], ['kiefer', 4, 372, 6], ['kiefer', 2, 406, 8], ['waldeiche', 3, 432, 8], ['pilze', 1, 390, 11],
+    ['hoehle', 0, 490, 8, true], ['kristall', 2, 466, 11], ['lore', 1, 544, 10], ['laterne', 0, 582, 11], ['sandstein', 2, 520, 10],
+    ['birke', 1, 618, 8], ['turm', 0, 652, 8, true], ['bluete', 2, 700, 8], ['zaun', 1, 728, 10], ['birke', 3, 742, 8],
+    ['totholz', 1, 768, 8], ['moorlicht', 0, 806, 8, true], ['rohrkolben', 1, 846, 10], ['totholz', 4, 872, 8], ['rohrkolben', 3, 886, 11], ['sumpfgras', 1, 788, 11],
+    ['leuchtturm', 0, 932, 9, true], ['boot', 0, 1004, 5], ['kiste', 1, 962, 11], ['fass', 2, 950, 11], ['kiste', 3, 1040, 11],
+    ['kiefer', 2, 1072, 8], ['herbst', 1, 1136, 8], ['stein', 2, 1164, 11], ['kiefer', 5, 1186, 8], ['fahne', 0, 1212, 9], ['fahne', 0, 1312, 9], ['kiefer', 3, 1342, 8],
+    ['laterne', 0, 1230, 10], ['laterne', 0, 1294, 10], ['herbst', 3, 1374, 8], ['stein', 4, 1330, 11], ['kiefer', 1, 1402, 8], ['kiefer', 4, 1440, 8]
+  ];
+  const LICHTER = [[66, 22, 20], [490, 18, 18], [582, 21, 16], [652, 40, 20], [806, 24, 20], [932, 50, 26], [1230, 21, 20], [1294, 21, 20]];
+  let tr = { strip: null, sw: 0, gy: 0 }, people = [], me = null, marcus = null, camX = 0, layer = null, stars = [], shoot = null;
+  const regAt = x => { let i = 0; while (x >= GRENZEN[i]) i++; return i; };
+  function tripSize() {
+    const gy = Math.round(H * (H * S < 520 ? .7 : .6));
+    tr.gy = gy; layer = canvas(W, H); layer.getContext('2d').imageSmoothingEnabled = false;
+    stars = [];
+    for (let i = 0, n = Math.round(W * H / 130); i < n; i++) stars.push({ x: Math.floor(hsh(i, 1, 9) * W), y: Math.floor(hsh(i, 2, 9) * (akt === 'bild' ? H : gy) * .97), s: hsh(i, 3, 9), ph: hsh(i, 4, 9) * 7 });
+    rollEl.style.height = Math.max(90, (gy - 12) * S - 70) + 'px';
+    if (akt !== 'reise') return;
+    /* Bodenstreifen einmal vorab rechnen */
+    const pad = Math.ceil(W * .6), sw = 1500 + pad * 2, gh = H - gy + 2, c = canvas(sw, gh), k = c.getContext('2d'), id = k.createImageData(sw, gh), px = new Uint32Array(id.data.buffer);
+    const pack = h => { const q = hx(h); return (255 << 24 | q[2] << 16 | q[1] << 8 | q[0]) >>> 0; };
+    const WEG = [['#c9c2b3', '#8a847a'], ['#94704a', '#6b4a2e'], ['#b9a37f', '#7d664a'], ['#e4c396', '#c09a6a'], ['#a1724a', '#4a3220'], ['#c49a68', '#8a623a'], ['#d2c9b8', '#8c826e']];
+    const pal = REGIONS.map((r, i) => ({ b: pack(r.ground), l: pack(mixh(r.ground, '#ffffd8', .25)), d: pack(mixh(r.ground, '#22482e', .16)), dd: pack(mixh(r.ground, '#1c3a2a', .34)), w: pack(WEG[i][0]), wl: pack(mixh(WEG[i][0], '#ffffff', .25)), wd: pack(mixh(WEG[i][0], WEG[i][1], .4)), e: pack(WEG[i][1]) }));
+    const sea = ['#3f8fc4', '#5aa9de', '#8fd0f2'].map(pack);
+    for (let x = 0; x < sw; x++) {
+      const wx = x - pad, e1 = 13 + Math.round(Math.sin(wx * .05)), e2 = 27 + Math.round(Math.sin(wx * .043 + 2));
+      for (let y = 0; y < gh; y++) {
+        const ri = regAt(wx + (hsh(x, y, 11) - .5) * 14), p = pal[ri], h1 = hsh(x, y, 1), h2 = hsh(x >> 2, y >> 1, 2);
+        let v;
+        if (ri === 5 && y < 7 && wx > 946) v = sea[h1 < .06 ? 2 : h2 < .3 ? 1 : 0];
+        else if (y === e1 || y === e2) v = p.e;
+        else if (y > e1 && y < e2) v = ri === 4 || ri === 5 ? ((wx % 9 + 9) % 9 === 0 ? p.e : h2 < .25 ? p.wd : p.w) : h1 < .07 ? p.wd : h1 > .95 ? p.wl : h2 < .14 ? p.wd : p.w;
+        else v = h1 < .03 ? p.dd : h2 < .2 ? p.d : h2 > .86 ? p.l : p.b;
+        px[y * sw + x] = v;
+      }
+    }
+    k.putImageData(id, 0, 0);
+    tr.strip = c; tr.pad = pad;
+    /* kleine Pflanzen im Vordergrund, passend zum Gebiet */
+    tr.vorn = [];
+    for (let i = 0; i < 150; i++) {
+      const x = i * 10 + hsh(i, 1, 21) * 9, set = DECOR_SETS[regAt(x)].filter(d => d.px && d.r <= 18 && !d.wide && d.px !== 'kiste' && d.px !== 'lore');
+      if (gh > 46) tr.vorn.push({ k: set[Math.floor(hsh(i, 2, 21) * set.length)].px, s: i, x, y: 46 + hsh(i, 3, 21) * (gh - 40) });
+    }
+    tr.vorn.sort((a, b) => a.y - b.y);
+    KULISSE.forEach(d => flora(d[0], d[1], d[4])); tr.vorn.forEach(d => flora(d.k, d.s));
+  }
+  function azubis() { return HEROES.filter(h => h.id !== hero.id); }
+  function castTrip() {
+    me = { h: hero, x: 26, y: FUSS, dir: 1, go: false };
+    people = [];
+    STOPPS.forEach(s => (s.who || azubis()).forEach((h, i) => people.push({ h, x: s.x + i * 15, y: s.who ? 18 : 16 + i * 2, home: s, dir: 1, wait: true, cat: !!s.cat, seed: people.length * 1.7 })));
+    marcus = { h: MARCUS_FINAL, x: ZIEL, y: 26, dir: 1, wait: true, seed: 0 };
+  }
+  function walkTo(p, x, dt, v) {
+    const d = x - p.x; p.go = Math.abs(d) > .6;
+    if (!p.go) { p.x = x; return true; }
+    p.dir = d > 0 ? 1 : -1; p.x += clamp(d, -v * dt, v * dt); return false;
+  }
+  function moveTrip(b, dt) {
+    if (b.kind === 'go') {
+      const X0 = b.von, X1 = b.bis; me.x = calm() ? X1 : lerp(X0, X1, clamp(bt / b.dur, 0, 1)); me.go = !calm() && bt < b.dur;
+      me.dir = 1;
+    } else if (b.kind !== 'gruppe' && b.kind !== 'namen') me.go = false;
+    if (b.kind === 'gruppe' || b.kind === 'namen') {      // alle stellen sich um Marcus auf
+      const front = [me].concat(people.filter(p => p.home.key === 'Azubis')), back = people.filter(p => p.home.key !== 'Azubis');
+      const gx = [-18, 18, 34, -34];
+      front.forEach((p, i) => { p.wait = false; p.y += ((27) - p.y) * Math.min(1, dt * 3); const z = ZIEL + gx[i]; if (calm()) { p.x = z; p.y = 27; p.go = false; } else walkTo(p, z, dt, 54); });
+      back.forEach((p, i) => { p.wait = false; p.y += (11 - p.y) * Math.min(1, dt * 3); const z = ZIEL + (i - (back.length - 1) / 2) * 13; if (calm()) { p.x = z; p.y = 11; p.go = false; } else walkTo(p, z, dt, 78); });
+      return;
+    }
+    let off = 0;                                          // wer gegrüßt hat, läuft hinten mit
+    people.forEach(p => {
+      if (p.wait) return;
+      off += 16; const z = me.x - off;
+      p.go = false;
+      if (calm()) p.x = z;
+      else if (z > p.x + .5) { p.x = Math.min(z, p.x + 74 * dt); p.dir = 1; p.go = true; }
+      else if (z < p.x - 6 && !me.go) { p.x -= Math.min(p.x - z, 40 * dt); p.dir = -1; p.go = true; }
+      p.y += ((FUSS + (Math.round(off / 16) % 2 ? -2 : 1)) - p.y) * Math.min(1, dt * 3);
+    });
+  }
+  function sky(k, p, h) {                                // p: 0 = Abendrot, .5 = Dämmerung, 1 = Nacht
+    const KEY = [['#5f7fc0', '#e8a0a0', '#ffd0a0'], ['#2b2f72', '#8a5490', '#f09a80'], ['#0a0e2c', '#151c4c', '#2e3a78']];
+    const a = p < .5 ? KEY[0] : KEY[1], b = p < .5 ? KEY[1] : KEY[2], t = p < .5 ? p * 2 : p * 2 - 1, n = 18;
+    for (let i = 0; i < n; i++) {
+      const u = i / (n - 1), c = j => mixh(a[j], b[j], t);
+      R(u < .6 ? mixc(c(0), c(1), u / .6) : mixc(c(1), c(2), (u - .6) / .4), 0, h * i / n, W, h / n + 1, k);
+    }
+  }
+  function starry(k, a) {
+    if (a <= 0) return;
+    stars.forEach(s => {
+      const tw = calm() ? 1 : .65 + .35 * Math.sin(clock * (1 + s.s * 2) + s.ph); k.globalAlpha = clamp(a * tw * (.45 + s.s * .55), 0, 1);
+      k.fillStyle = s.s > .8 ? '#ffe9a8' : '#ffffff'; k.fillRect(s.x, s.y, 1, 1);
+      if (s.s > .95) { k.globalAlpha *= .55; k.fillRect(s.x - 1, s.y, 3, 1); k.fillRect(s.x, s.y - 1, 1, 3); }
+    });
+    k.globalAlpha = 1;
+    if (!calm() && a > .4) {                              // Sternschnuppen
+      if (!shoot || clock - shoot.t > 6.5) shoot = { t: clock + 1.5 + Math.random() * 2, x: W * (.15 + Math.random() * .5), y: H * (.06 + Math.random() * .14) };
+      const u = (clock - shoot.t) / .9;
+      if (u > 0 && u < 1) for (let i = 0; i < 12; i++) { k.globalAlpha = (1 - i / 12) * (1 - u); k.fillStyle = '#fff6d8'; k.fillRect(Math.round(shoot.x + u * 46 - i * 1.6), Math.round(shoot.y + u * 22 - i * .8), 1, 1); }
+      k.globalAlpha = 1;
+    }
+  }
+  function hills(k, base, off, par, amp, col) {
+    k.fillStyle = col;
+    for (let x = 0; x < W; x++) { const w = x + off * par, h = amp * (1 + .5 * Math.sin(w * .031) + .32 * Math.sin(w * .071 + 2) + .12 * Math.sin(w * .19)); k.fillRect(x, Math.round(base - h), 1, Math.ceil(h) + 1); }
+  }
+  function drawTrip(b, t) {
+    const gy = tr.gy, zielCam = b.kind === 'gruppe' || b.kind === 'namen' ? ZIEL - W / 2 : me.x - W * .42;
+    if (camX === null || calm()) camX = zielCam; else camX += (zielCam - camX) * Math.min(1, dtNow * 4);
+    const cx = Math.round(camX), p = clamp((me.x - 60) / (ZIEL - 160), 0, 1);
+    sky(g, p, gy);
+    starry(g, clamp((p - .45) / .4, 0, 1) * (b.kind === 'namen' ? .5 : 1));
+    const sonne = gy * (.42 + p * 1.1), mond = gy * (1.05 - clamp((p - .6) / .4, 0, 1) * .84);
+    if (sonne < gy + 10) { glow(W * .74, sonne, 26, 'rgba(255,200,120,.5)'); g.fillStyle = '#ffe6a6'; g.beginPath(); g.arc(W * .74, sonne, 8, 0, 7); g.fill(); }
+    if (p > .6) { const mx = W * .8; glow(mx, mond, 20, 'rgba(190,206,255,.3)'); g.fillStyle = '#f4f2da'; g.beginPath(); g.arc(mx, mond, 6, 0, 7); g.fill(); g.fillStyle = '#dcd8ba'; g.fillRect(Math.round(mx) - 2, Math.round(mond) - 2, 2, 2); g.fillRect(Math.round(mx) + 2, Math.round(mond) + 1, 2, 1); }
+    /* Landschaft */
+    const k = layer.getContext('2d'); k.clearRect(0, 0, W, H); k.globalCompositeOperation = 'source-over';
+    const berg = clamp((me.x - 950) / 250, 0, 1);
+    hills(k, gy + 1, cx, .12, 15 + berg * 14, mixc('#8fa6cc', '#3c4480', p));
+    hills(k, gy + 1, cx + 300, .28, 9 + berg * 3, mixc('#6f9f9a', '#2c3c66', p));
+    k.drawImage(tr.strip, cx + tr.pad, 0, W, H - gy, 0, gy, W, H - gy);
+    KULISSE.forEach(d => { const x = d[2] - cx; if (x > -60 && x < W + 60) put(k, d[0], d[1], x, gy + d[3] + (d[0] === 'boot' && !calm() ? Math.round(Math.sin(clock * 1.6)) : 0), d[4]); });
+    [[560, 11, 'karamell', false], [596, 12, 'kohle', true]].forEach((q, i) => {      // Julias Ponys
+      const x = q[0] - cx; if (x < -40 || x > W + 40) return;
+      const pf = PETS.find(z => z.id === q[2]), grast = !calm() && Math.floor(clock / 3 + i) % 2 === 0, tail = !calm() && Math.floor(clock * 3 + i) % 5 === 0 ? 1 : 0;
+      const im = petFrame(pf, 'fin' + grast + tail, () => horseRows(grast ? 'down' : 'up', 0, tail, { blaze: !!pf.blaze }), HORSE_W, HORSE_H, q[3]);
+      k.drawImage(im, Math.round(x - im.width / 2), gy + q[1] - im.height + 1);
+    });
+    tr.vorn.forEach(d => { const x = d.x - cx; if (x > -20 && x < W + 20) put(k, d.k, d.s, x, gy + d.y); });
+    k.globalCompositeOperation = 'source-atop'; k.fillStyle = 'rgba(16,18,66,' + (p * .56).toFixed(3) + ')'; k.fillRect(0, 0, W, H);
+    g.drawImage(layer, 0, 0);
+    LICHTER.forEach(l => { const x = l[0] - cx; if (x > -40 && x < W + 40) { const f = calm() ? 1 : .9 + .1 * Math.sin(clock * 7 + l[0]); glow(x, gy + 10 - l[1], l[2] * f, 'rgba(255,206,110,' + (.12 + p * .5).toFixed(3) + ')'); } });
+    if (!calm() && p > .5) for (let i = 0; i < 9; i++) {   // Glühwürmchen
+      const x = ((i * 47 + Math.sin(clock * .5 + i) * 9 - cx * .9) % (W + 20) + W + 20) % (W + 20) - 10, y = gy + 2 + hsh(i, 1, 3) * 30 + Math.sin(clock * .9 + i * 2) * 4;
+      glow(x, y, 4, 'rgba(220,255,130,' + (.5 * Math.max(0, Math.sin(clock * 1.4 + i * 1.9))).toFixed(2) + ')');
+    }
+    /* Figuren nach Tiefe sortiert */
+    const alle = people.concat([me, marcus]).sort((a, c) => a.y - c.y), gruppe = b.kind === 'namen' || b.kind === 'gruppe', dim = 'rgba(16,18,66,' + (p * .2).toFixed(2) + ')';
+    alle.forEach(f => {
+      const x = f.x - cx; if (x < -20 || x > W + 20) return;
+      const gruss = b.stop && f.home === b.stop, jubel = b.kind === 'namen' && !calm() ? Math.max(0, Math.round(Math.sin(clock * 5 + f.seed * 2 || 0) * 1.4)) * (Math.floor(clock / 4) % 2) : 0;
+      const pose = f.go ? 'walk' : f === me ? (gruppe ? 'wave' : b.kind === 'gruss' ? 'look' : 'stand') : gruppe || gruss || (f.wait && Math.abs(f.x - me.x) < 70) ? 'wave' : 'stand';
+      const im = pose === 'look' ? heroFrames(f.h).side[0] : spr(f.h, pose, clock, f.seed);
+      R('rgba(16,24,36,.3)', x - 6, gy + f.y - 1, 12, 2);
+      drawSpr(p > .05 ? tint(im, dim) : im, x, gy + f.y - jubel, f.go && f.dir < 0);
+      if (gruss && !calm()) { const u = (clock * .7 + (f.seed || 0)) % 1; g.globalAlpha = 1 - u; herz(x + 9, gy + f.y - 28 - u * 9); g.globalAlpha = 1; }
+    });
+    const v = people.find(f => f.cat), vx = v.x - cx;
+    if (vx > -40 && vx < W + 40) { const pf = PETS[0], im = petFrame(pf, 'fin' + (b.stop === v.home), () => catRows(b.stop === v.home ? 'happy' : 'mid', 0, false), CAT_W, CAT_H, false); g.drawImage(tint(im, dim), Math.round(vx + (gruppe ? -2 : v.wait ? 8 : -15)), gy + (gruppe ? 24 : Math.round(v.y) - 11)); }
+    if (tints.size > 900) tints.clear();
+  }
+  function herz(x, y) { x = Math.round(x); y = Math.round(y); R('#ff6a72', x, y, 2, 2); R('#ff6a72', x + 3, y, 2, 2); R('#ff6a72', x, y + 1, 5, 2); R('#ff6a72', x + 1, y + 3, 3, 1); R('#ff6a72', x + 2, y + 4, 1, 1); }
+
+  /* =====================================================================
+     3. SCHLUSSBILD
+     ===================================================================== */
+  function drawBild() {
+    sky(g, 1, H); starry(g, 1);
+    hills(g, H, 200, 0, Math.min(16, H * .07), '#141a44'); hills(g, H, 520, 0, Math.min(9, H * .04), '#0c1030');
+  }
+  function enterBild() {
+    modalBody.innerHTML = '';                              // Kennungen des Passfotos nur einmal im Dokument
+    bildEl.innerHTML = '<div class="innen">' + PASSFOTO_HTML + widmungHtml('fin-widm') + '<button type="button" class="fin-go" id="fin-urkunde">Weiter zur Urkunde</button></div>';
+    bildEl.className = 'fin-bild'; bildEl.hidden = false; bildEl.scrollTop = 0;
+    $('fin-urkunde').addEventListener('click', () => finish());
+    passfotoStart();
+    if (music.el === outroEl) musicFade(.42, 3500);
+    const my = run, c = calm();
+    setTimeout(() => { if (my === run) { bildEl.classList.add('w1'); say('Für Marcus. ' + WIDMUNG.text); } }, c ? 100 : 5200);
+    setTimeout(() => { if (my === run) { bildEl.classList.add('w2'); const u = $('fin-urkunde'); if (u) u.focus({ preventScroll: true }); } }, c ? 200 : 9000);
+  }
+
+  /* =====================================================================
+     Ablauf
+     ===================================================================== */
+  const say = t => { liveEl.textContent = t; };
+  function caption(small, big, sub) {
+    capEl.innerHTML = big ? (small ? '<small>' + small + '</small>' : '') + '<b>' + big + '</b>' + (sub ? '<span>' + sub + '</span>' : '') : '';
+    capEl.classList.remove('neu'); void capEl.offsetWidth; capEl.classList.add('neu');
+    if (big) say([small, big, sub].filter(Boolean).join('. '));
+  }
+  function card(s) {
+    if (!s) { cardEl.classList.remove('da'); return; }
+    const t = (FINALE.gruesse[s.key] || '').trim(); if (t === '-') return;
+    const wer = s.who ? s.who[0].name : 'Die Azubis', rolle = s.who ? s.who[0].cls : 'aus allen Lehrjahren';
+    cardEl.innerHTML = '<header><b></b><span></span></header><p></p>' + (t ? '' : '<span class="fin-ph">Platzhalter</span>');
+    cardEl.querySelector('b').textContent = wer; cardEl.querySelector('header span').textContent = rolle;
+    const txt = t || (s.who ? 'Hier steht bald ein persönlicher Satz von ' + wer + ' für Marcus.' : 'Hier steht bald ein gemeinsamer Gruß aller Azubis für Marcus.');
+    cardEl.querySelector('p').textContent = txt;
+    cardEl.classList.add('da'); say(wer + ': ' + txt);
+  }
+  function namen() {
+    const d = cameosDone(), rollen = ROLLEN.filter((r, i) => d.has(String(CAMEOS[i].ri))).map(r => r.name);
+    const dt = (t, l) => '<dt>' + t + '</dt>' + l.map(x => '<dd>' + x + '</dd>').join('');
+    let h = dt('In der Hauptrolle', ['Marcus']) + dt('Außerdem Marcus als', [rollen.concat(['er selbst']).join('&nbsp;· ')]) +
+      dt('Das Team im Lernland', REGIONS.slice(0, LAST).map(r => r.keeper.name + ' <small>· ' + r.keeper.cls + '</small>').concat([KARIN.name + ' <small>· ' + KARIN.cls + '</small>'])) +
+      dt('Die Azubis', [HEROES.map(x => x.name).join('&nbsp;· ')]) + dt('Tierisch gut', ['eine Katze und zwei Ponys']);
+    if (karinFound()) h += dt('Gehirnhälften-Spruch', ['ein Sprachmodell, weitererzählt von Karin, in den Unterricht geschmuggelt von Marcus']);
+    h += (FINALE.musik ? dt('Musik', [FINALE.musik]) : '') + dt('Idee und Umsetzung', [AUTHOR]);
+    rollEl.innerHTML = '<dl>' + h + '<dd class="danke">Danke, Marcus!</dd></dl>';
+    rollEl.hidden = false; rollEl.scrollTop = 0;
+  }
+  function rollMove(b) {
+    if (calm()) return;
+    const dl = rollEl.firstChild, hh = rollEl.clientHeight, end = dl.offsetHeight - hh * .5 - 34, u = clamp(bt / (b.dur - 3.2), 0, 1);
+    dl.style.transform = 'translate3d(0,' + lerp(hh, -end, u).toFixed(1) + 'px,0)';
+  }
+  function build() {
+    const d = cameosDone(), L = [], c = calm();
+    L.push({ akt: 'buehne', dur: 3, open: () => 0, lit: 0, enter: () => caption('Heute Abend auf dem Gipfel', 'Der letzte Vorhang', 'Ein Stück für Marcus') });
+    L.push({ akt: 'buehne', dur: c ? .1 : 1.5, open: t => c ? 1 : ease(clamp(t / 1.4, 0, 1)), enter: () => caption() });
+    ROLLEN.forEach((r, i) => {
+      const ri = CAMEOS[i].ri, da = d.has(String(ri));
+      L.push(da ? { akt: 'buehne', dur: 2.8, role: r, enter: () => caption((i + 1) + '. Auftritt', r.name, r.sub) }
+                : { akt: 'buehne', dur: 2, role: r, dark: true, lit: .5, enter: () => caption((i + 1) + '. Auftritt', 'Noch nicht entdeckt', 'Versteckt sich im Gebiet ' + REGIONS[ri].name) });
+    });
+    L.push({ akt: 'buehne', dur: 5.4, role: ICH, me: true, enter: () => { st.conf = []; caption('Und zum Schluss', 'Marcus', 'als er selbst'); } });
+    L.push({ akt: 'buehne', dur: c ? .1 : 1.7, role: ICH, open: t => c ? 0 : 1 - ease(clamp(t / 1.4, 0, 1)), enter: () => caption() });
+    let x = 26;
+    STOPPS.forEach(s => {
+      const ziel = s.x - 19, von = x, txt = (FINALE.gruesse[s.key] || '').trim(), n = txt === '-' ? 0 : (txt || ' '.repeat(62)).length;
+      L.push({ akt: 'reise', kind: 'go', von, bis: ziel, dur: c ? .2 : Math.max(2, (ziel - von) / 42), enter: () => { me.x = von; } });
+      L.push({ akt: 'reise', kind: 'gruss', stop: s, dur: n ? clamp(2.6 + n * .058, 5, 12) : 2.4, enter: () => { me.x = ziel; card(s); }, leave: () => { card(null); people.forEach(p => { if (p.home === s) p.wait = false; }); } });
+      x = ziel;
+    });
+    L.push({ akt: 'reise', kind: 'gruppe', dur: c ? .5 : 4.4, enter: () => { people.forEach(p => { p.wait = false; }); me.x = Math.max(me.x, x); say('Alle versammeln sich um Marcus.'); } });
+    L.push({ akt: 'reise', kind: 'namen', dur: 19, enter: () => { me.x = Math.max(me.x, x); namen(); say(rollEl.textContent); }, leave: () => { rollEl.hidden = true; } });
+    L.push({ akt: 'bild', dur: Infinity, enter: enterBild });
+    return L;
+  }
+  function setAkt(a) {
+    akt = a; root.dataset.akt = a;
+    if (a === 'reise') { castTrip(); camX = null; }
+    size();
+  }
+  function go(i) {
+    if (!live || switching) return;
+    const alt = beats[bi], neu = beats[i];
+    if (!neu) return;
+    const los = () => {
+      if (alt && alt.leave) alt.leave();
+      if (!alt || alt.akt !== neu.akt) { caption(); card(null); setAkt(neu.akt); }
+      bi = i; bt = 0;
+      if (neu.akt === 'reise') STOPPS.forEach((s, n) => { if (beats.findIndex(z => z.stop === s) < i) people.forEach(p => { if (p.home === s) p.wait = false; }); });
+      neu.enter();
+    };
+    if (alt && alt.akt !== neu.akt && !calm()) {
+      switching = true; root.classList.add('blende'); const my = run;
+      setTimeout(() => { if (my !== run) return; switching = false; los(); setTimeout(() => root.classList.remove('blende'), 60); }, 440);
+    } else los();
+  }
+  function songzeile() {
+    const laeuft = music.el === outroEl && outroEl && !outroEl.paused && outroEl.currentTime > 0, t = laeuft ? outroEl.currentTime : clock;
+    const b = beats[bi], wann = FINALE.liedtext || 'ohne-gruesse';
+    const still = akt === 'bild' || wann === 'nie' || (wann !== 'immer' && b && (b.kind === 'go' || b.kind === 'gruss'));   // Grüße stehen für sich
+    let z = ''; if (!still) for (const q of FINALE.songtext) { if (q[0] <= t) z = q[1]; else break; }
+    if (z === lied) return;
+    lied = z; liedEl.firstChild.textContent = z; liedEl.classList.remove('neu'); void liedEl.offsetWidth; liedEl.classList.add('neu');
+  }
+  let dtNow = 0;
+  function frame(now) {
+    if (!live) return;
+    raf = requestAnimationFrame(frame);
+    dtNow = Math.min(.1, (now - last) / 1000) || 0; last = now;
+    if (paused) return;
+    clock += dtNow;
+    const b = beats[bi];
+    if (!switching) { bt += dtNow; if (bt >= b.dur) { go(bi + 1); if (switching) return paint(b); } }
+    paint(beats[bi]);
+  }
+  function paint(b) {
+    if (akt === 'buehne') drawStage(b, bt);
+    else if (akt === 'reise') { moveTrip(b, dtNow); drawTrip(b, bt); if (b.kind === 'namen') rollMove(b); }
+    else drawBild();
+    songzeile();
+  }
+
+  /* ---------- Song: tritt während der Vorstellung an die Stelle der Titelmusik ---------- */
+  function outro() {
+    if (!outroEl) { outroEl = new Audio(FINALE.song); outroEl.preload = 'auto'; outroEl.addEventListener('error', () => { outroEl.kaputt = true; if (music.el === outroEl) { music.ok = false; musicUi(); } }); outroEl.addEventListener('ended', musicUi); }
+    return outroEl;
+  }
+  function songAn() {
+    const o = outro();
+    if (music.el !== o) introSave = { el: music.el, ok: music.ok, target: music.target };
+    clearInterval(music.fade);
+    if (introSave.el) { introSave.el.pause(); try { introSave.el.currentTime = 0; } catch (e) {} }
+    try { if (o.readyState) o.currentTime = 0; } catch (e) {}
+    music.el = o; music.ok = !o.kaputt; music.target = .8; music.hold = false;
+    musicUi(); musicStart();
+  }
+  function songAus() {
+    const o = outroEl; if (!introSave) return;
+    const zurueck = () => { o.pause(); if (music.el === o) { music.el = introSave.el; music.ok = introSave.ok; music.target = introSave.target; } introSave = null; music.hold = false; musicUi(); };
+    if (musicPlaying()) musicFade(0, 1300, zurueck); else zurueck();
+  }
+
+  /* ---------- Öffnen, anhalten, schließen ---------- */
+  function rest(inert) { REST.forEach(q => { const e = document.querySelector(q); if (e) e.inert = inert; }); }
+  function show() {
+    run++; on = true; paused = false; switching = false; lied = null;
+    root.classList.remove('leaving', 'blende', 'pausiert', 'abend'); root.hidden = false;
+    $('fin-pause').setAttribute('aria-pressed', 'false');
+    rollEl.hidden = true; bildEl.hidden = true; bildEl.innerHTML = ''; cardEl.classList.remove('da'); capEl.innerHTML = ''; liedEl.firstChild.textContent = '';
+    keys.left = keys.right = keys.up = keys.down = false; target = null; pendingEntity = null; releaseStick(); pointerId = null;
+    rest(true); document.body.classList.add('vorstellung');
+  }
+  function ask() {
+    show(); akt = 'frage'; root.dataset.akt = 'frage';
+    if (music.on) outro();                                 // Song schon laden, während der Abend anbricht
+    ROLLEN.concat([ICH]).forEach(r => r.deco.forEach(d => flora(d[0], d[1], d[0] === 'hoehle' ? false : undefined)));
+    void root.offsetWidth; root.classList.add('abend');
+    $('fin-go').focus({ preventScroll: true });
+  }
+  function start() {
+    if (!on) show();
+    live = true; run++; clock = 0; bt = 0; bi = -1; shoot = null; beats = build();
+    songAn();
+    akt = 'frage'; go(0);
+    root.focus({ preventScroll: true });
+    cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(frame);
+  }
+  function pause(p) {
+    if (!live || akt === 'bild') return;
+    paused = p; music.hold = p; root.classList.toggle('pausiert', p);
+    const b = $('fin-pause'); b.setAttribute('aria-pressed', String(p)); b.setAttribute('aria-label', p ? 'Vorstellung fortsetzen' : 'Vorstellung anhalten');
+    if (music.el === outroEl && outroEl) { if (p) outroEl.pause(); else if (music.on && music.ok && !outroEl.ended) outroEl.play().catch(() => {}); }
+  }
+  function skip() {                                        // zum nächsten Akt
+    if (!live || switching) return; if (paused) pause(false);
+    const i = beats.findIndex((b, n) => n > bi && b.akt !== beats[bi].akt); if (i > 0) go(i);
+  }
+  function finish() {
+    if (!on) return;
+    run++; const warLive = live; live = false; switching = false; cancelAnimationFrame(raf);
+    if (warLive) songAus();
+    rest(false); on = false; document.body.classList.remove('vorstellung');
+    root.classList.add('leaving');
+    setTimeout(() => { if (!on) { root.hidden = true; bildEl.innerHTML = ''; tints.clear(); } }, calm() ? 0 : 720);
+    openCertificate();
+  }
+  $('fin-go').addEventListener('click', start);
+  $('fin-later').addEventListener('click', finish);
+  $('fin-skip').addEventListener('click', skip);
+  $('fin-pause').addEventListener('click', () => pause(!paused));
+  $('fin-music').addEventListener('click', () => { musicToggle(); if (paused && music.el) music.el.pause(); });
+  window.addEventListener('resize', () => { if (live && akt !== 'frage') size(); });
+  document.addEventListener('keydown', ev => {              // Tasten gehören jetzt der Vorstellung
+    if (!on) return;
+    ev.stopPropagation();
+    if (ev.key === 'Tab' || ((ev.key === 'Enter' || ev.key === ' ') && ev.target.closest && ev.target.closest('button'))) return;
+    if (ev.key === 'Escape') { ev.preventDefault(); finish(); }
+    else if (live && ev.key === ' ') { ev.preventDefault(); pause(!paused); }
+    else if (live && ev.key === 'ArrowRight') { ev.preventDefault(); if (bi < beats.length - 1) { if (paused) pause(false); go(bi + 1); } }
+  }, true);
+  return { ask, start: () => { if (!live) start(); }, finish, get on() { return on; }, get live() { return live; }, _go: i => go(i), _beats: () => beats, _i: () => bi };
+})();
+
+/* ---------- Urkunde: Datum, Name für den Ausdruck, Drucken ---------- */
+function urkundeDatum() {
+  let d = store.read('gipfelDatum', '');
+  if (!d) { d = new Date().toISOString(); store.write('gipfelDatum', d); }
+  const t = new Date(d);
+  return (isNaN(t) ? new Date() : t).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+}
+function urkundeDrucken() {
+  const box = document.getElementById('urk-druck');
+  box.innerHTML = modalBody.querySelector('.urk-blatt').outerHTML;
+  document.body.classList.add('druck');
+  window.print();
+}
+
+if (TEST) {                                              // sichtbarer Hinweis, damit der Schalter nicht vergessen wird
+  const b = document.createElement('div');
+  b.textContent = 'Testmodus'; b.className = 'test-marke';
+  document.body.appendChild(b);
+}
 </script>
 
 </body></html>
