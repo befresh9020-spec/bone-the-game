@@ -1770,7 +1770,7 @@ const AUTHOR = 'Bjørn';
    Adressen bleibt er zur Sicherheit immer aus, auch wenn hier true steht.
    Der Testmodus speichert getrennt, dein echter Spielstand bleibt erhalten.
    ===================================================================== */
-const TESTMODUS = false;
+const TESTMODUS = true;
 const TEST_GESPERRT = ['github.io', 'codeberg.page', 'sgb2-azubi.de'];
 const TEST = TESTMODUS && !TEST_GESPERRT.some(d => location.hostname === d || location.hostname.endsWith('.' + d));
 
@@ -8128,4 +8128,4 @@ const PET_ART = {
       '....................mlbbbbb...........',
       '.....................mlbbbbb..........',
       '......................mlbbbbb.........',
-      '.............
+      '............
